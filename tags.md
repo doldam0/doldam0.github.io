@@ -1,5 +1,5 @@
 ---
 layout: tags
-title: Tags
+title: 태그
 description: A tags page for Scriptor Jekyll theme
 ---
