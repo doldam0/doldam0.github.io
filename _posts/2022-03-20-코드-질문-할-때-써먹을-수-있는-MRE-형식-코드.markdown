@@ -68,4 +68,4 @@ some_codes()
 
 여러분의 프로그램을 디버깅하는 방법에 대해 자세히 알고싶다면 *Eric Lippert*의 훌륭한 블로그 글을 참고하세요: [How to debug small programs](https://ericlippert.com/2014/03/05/how-to-debug-small-programs/).
 
-최소 재현 가능한 예제 코드 의미인 *reprex*라는 용어는 *Jenny Bryan*이 만든 R 패키지인 [reprex](https://reprex.tidyverse.org/articles/learn-reprex.html)에서 차용하였습니다.
+최소 재현 가능한 예제 코드의 의미인 *reprex*라는 용어는 *Jenny Bryan*이 만든 R 패키지인 [reprex](https://reprex.tidyverse.org/articles/learn-reprex.html)에서 차용하였습니다.
