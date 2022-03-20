@@ -5,7 +5,6 @@ description: "A work at home parent is an entrepreneur who works from home and i
 date: 2022-03-20
 feature_image: images/desk.jpg 
 tags: [개발, 협업, 팁]
-use_math: true
 ---
 
 이 문서는 다음 문서의 번역본입니다: [https://stackoverflow.com/help/minimal-reproducible-example](https://stackoverflow.com/help/minimal-reproducible-example)
