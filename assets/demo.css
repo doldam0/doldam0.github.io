@@ -334,10 +334,6 @@
   touch-action: none;
 }
 
-.ring-panel[data-layer="deep"] .ring {
-  cursor: grab;
-}
-
 .ring-line {
   fill: none;
   stroke: var(--line);
@@ -431,6 +427,161 @@
   background: var(--p4);
 }
 
+/* scene graph */
+
+.stage-tmow {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1.1fr);
+}
+
+.graph {
+  position: relative;
+  aspect-ratio: 10 / 7;
+  margin: var(--space-3) var(--space-4);
+}
+
+.graph-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.graph-edges line {
+  stroke: var(--line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.4s;
+}
+
+.graph-edges line.is-seen {
+  stroke: var(--model-b);
+  stroke-width: 4;
+}
+
+.node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.4s, border-color 0.4s, color 0.4s;
+}
+
+.node.is-seen {
+  border-color: var(--model-b);
+  background: color-mix(in srgb, var(--model-b) 16%, var(--surface));
+  color: var(--fg);
+}
+
+.node.is-focus {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.reach {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.reach > span {
+  display: none;
+}
+
+.reach[data-current="1"] [data-l="1"],
+.reach[data-current="2"] [data-l="2"],
+.reach[data-current="3"] [data-l="3"],
+.reach[data-current="4"] [data-l="4"] {
+  display: inline;
+}
+
+/* routing table: one row per layer, one column per world model */
+
+.heat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.heat-row {
+  display: grid;
+  grid-template-columns: 1.5rem repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 0.25rem;
+  align-items: stretch;
+  padding: 0.1875rem;
+  border: 2px solid transparent;
+  border-radius: 0.75rem;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+button.heat-row {
+  cursor: pointer;
+}
+
+.heat-row.is-current {
+  border-color: var(--fg);
+}
+
+.heat-row > [role="rowheader"] {
+  align-self: center;
+  color: var(--muted);
+}
+
+.heat-head {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+
+.heat-head span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.heat-cell {
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--tone) calc(var(--w, 0) * 100%), color-mix(in srgb, var(--fg) 6%, transparent));
+  transition: background-color 0.5s var(--ease-out);
+}
+
+.controls-minor {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.controls-label {
+  font-weight: 700;
+}
+
+.slider b {
+  display: inline-block;
+  min-width: 1ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.pill[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
 /* ---- MuSix ---- */
 
 .world {
@@ -466,7 +617,7 @@
   background: var(--water);
 }
 
-.world-state span {
+.world-state > span {
   display: none;
 }
 
@@ -590,14 +741,6 @@
   color: var(--muted);
 }
 
-.demo-note {
-  max-width: 46rem;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-m);
-  background: color-mix(in srgb, var(--fg) 6%, transparent);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
 
 /* ---- pager ---- */
 
@@ -643,6 +786,7 @@
 
 @media (max-width: 62rem) {
   .stage-3,
+  .stage-tmow,
   .stage-musix {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -669,6 +813,9 @@
   .wm,
   .ring-proto,
   .ring-link,
+  .node,
+  .heat-cell,
+  .graph-edges line,
   .world span,
   .pager a,
   .pill,

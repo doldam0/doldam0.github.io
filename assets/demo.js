@@ -86,54 +86,61 @@
   }
 
   // ---- TMoW --------------------------------------------------------------
-  // Prototypes and the environment are unit vectors. Deep layer: the vectors
-  // point wherever the domain says. Shallow layer: every vector shares a large
-  // common part, so they sit close together. Routing = softmax over the top 3
-  // cosine similarities. "Refine" applies the paper's update rule (Eq. 6).
+  // Three linked views of one toy model.
+  //  1. A scene graph. At layer L an object has gathered information from
+  //     objects up to L-1 steps away.
+  //  2. The prototype space of the selected layer. Vectors share a large common
+  //     part at shallow layers (objects look alike everywhere) and none at the
+  //     deepest layer (scenes differ).
+  //  3. The routing weights of every layer: softmax over the top 3 cosine
+  //     similarities.
+  // "Refine" applies the paper's update rule (Eq. 6) at every layer.
   function tmow(root) {
     var SVG = 'http://www.w3.org/2000/svg';
     var R = 88;
+    var LAYERS = 4;
+    var SHARED = [0.85, 0.6, 0.3, 0];
     var TOP_K = 3;
     var TAU = 0.15;
     var ALPHA = 0.3;
     var TAU_R = 0.3;
     var HOME = [20, 110, 200, 290];
+    // One graph shape for every scene; only the objects on it change.
+    var POS = [[12, 20], [32, 38], [54, 30], [76, 16], [90, 42], [50, 60], [22, 62]];
+    var EDGES = [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6]];
+
     var names = document.getElementById('tmow-names').content;
-    var slider = root.querySelector('#tmow-env');
-    var stepsOut = root.querySelector('[data-out="steps"]');
-    var layers = Array.prototype.map.call(root.querySelectorAll('.ring-panel'), function (panel) {
-      return {
-        shallow: panel.dataset.layer === 'shallow',
-        svg: panel.querySelector('.ring'),
-        bars: panel.querySelector('.mixbars'),
-        protos: []
-      };
+    var labels = document.getElementById('tmow-labels').content;
+    var scenes = root.querySelectorAll('[data-scene]');
+    var layerInput = root.querySelector('#tmow-layer');
+    var graph = root.querySelector('.graph');
+    var edgesSvg = root.querySelector('.graph-edges');
+    var reach = root.querySelector('.reach');
+    var ring = root.querySelector('.ring');
+    var heat = root.querySelector('.heat');
+    var out = {};
+    Array.prototype.forEach.call(root.querySelectorAll('[data-out]'), function (el) {
+      out[el.dataset.out] = el;
     });
+
+    var angle = 20;
+    var focus = 0;
     var steps = 0;
+    var protos = [];
+    var nodes = [];
+    var edgeEls = [];
+    var ringEls = { links: [], dots: [] };
 
     function unit(v) {
       var n = Math.hypot(v[0], v[1]) || 1;
       return [v[0] / n, v[1] / n];
     }
-    function embed(deg, shallow) {
+    function embed(deg, layer) {
       var a = deg * Math.PI / 180;
-      var v = [Math.cos(a), Math.sin(a)];
-      return shallow ? unit([0.28 * v[0], -1 + 0.28 * v[1]]) : v;
+      var c = SHARED[layer];
+      return unit([(1 - c) * Math.cos(a), -c + (1 - c) * Math.sin(a)]);
     }
     function dot(a, b) { return a[0] * b[0] + a[1] * b[1]; }
-
-    function reset() {
-      steps = 0;
-      layers.forEach(function (layer) {
-        layer.protos = HOME.map(function (deg, k) {
-          return { v: embed(deg, layer.shallow), k: k };
-        });
-      });
-      root.querySelector('[data-act="augment"]').disabled = false;
-      build();
-      update();
-    }
-
     function make(tag, attrs, parent) {
       var el = document.createElementNS(SVG, tag);
       for (var key in attrs) el.setAttribute(key, attrs[key]);
@@ -141,81 +148,181 @@
       return el;
     }
 
-    function build() {
-      layers.forEach(function (layer) {
-        layer.svg.textContent = '';
-        layer.bars.textContent = '';
-        make('circle', { class: 'ring-line', r: R }, layer.svg);
-        layer.protos.forEach(function (p) {
-          p.link = make('line', { class: 'ring-link p' + p.k }, layer.svg);
+    // Steps from the focus object to every other object.
+    function hops() {
+      var dist = POS.map(function () { return Infinity; });
+      dist[focus] = 0;
+      var queue = [focus];
+      while (queue.length) {
+        var at = queue.shift();
+        EDGES.forEach(function (e) {
+          var next = e[0] === at ? e[1] : e[1] === at ? e[0] : -1;
+          if (next !== -1 && dist[next] === Infinity) {
+            dist[next] = dist[at] + 1;
+            queue.push(next);
+          }
         });
-        layer.protos.forEach(function (p) {
-          p.dot = make('circle', { class: 'ring-proto p' + p.k, r: 8 }, layer.svg);
-          var li = document.createElement('li');
-          li.className = 'p' + p.k;
-          li.innerHTML =
-            '<span class="swatch"></span><span class="mix-name">' +
-            names.querySelector('[data-k="' + p.k + '"]').innerHTML + '</span>' +
-            '<span class="meter-track"><span class="meter-fill"></span></span>' +
-            '<span class="meter-val">0%</span>';
-          layer.bars.appendChild(li);
-          p.bar = li;
-        });
-        layer.env = make('circle', { class: 'ring-env', r: 11 }, layer.svg);
-      });
+      }
+      return dist;
     }
 
-    function route(layer, env) {
-      var sims = layer.protos.map(function (p) { return dot(p.v, env); });
-      var order = sims.map(function (s, i) { return i; }).sort(function (a, b) { return sims[b] - sims[a]; });
+    function route(layer) {
+      var env = embed(angle, layer);
+      var sims = protos[layer].map(function (p) { return dot(p.v, env); });
+      var order = sims.map(function (x, i) { return i; }).sort(function (a, b) { return sims[b] - sims[a]; });
       var top = order.slice(0, TOP_K);
       var w = softmax(top.map(function (i) { return sims[i]; }), TAU);
       var weights = sims.map(function () { return 0; });
       top.forEach(function (i, n) { weights[i] = w[n]; });
-      return { sims: sims, weights: weights };
+      return { env: env, weights: weights };
+    }
+
+    function buildGraph() {
+      EDGES.forEach(function (e) {
+        edgeEls.push(make('line', {
+          x1: POS[e[0]][0], y1: POS[e[0]][1], x2: POS[e[1]][0], y2: POS[e[1]][1]
+        }, edgesSvg));
+      });
+      POS.forEach(function (pos, i) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'node';
+        button.style.left = pos[0] + '%';
+        button.style.top = (pos[1] / 70 * 100) + '%';
+        button.addEventListener('click', function () {
+          focus = i;
+          update();
+        });
+        graph.appendChild(button);
+        nodes.push(button);
+      });
+    }
+
+    function buildModels() {
+      ring.textContent = '';
+      heat.textContent = '';
+      ringEls = { links: [], dots: [] };
+      make('circle', { class: 'ring-line', r: R }, ring);
+      protos[0].forEach(function (p) {
+        ringEls.links.push(make('line', { class: 'ring-link p' + p.k }, ring));
+      });
+      protos[0].forEach(function (p) {
+        ringEls.dots.push(make('circle', { class: 'ring-proto p' + p.k, r: 8 }, ring));
+      });
+      ringEls.env = make('circle', { class: 'ring-env', r: 11 }, ring);
+
+      var head = document.createElement('div');
+      head.className = 'heat-row heat-head';
+      head.setAttribute('role', 'row');
+      head.innerHTML = '<span role="columnheader"></span>' + protos[0].map(function (p) {
+        return '<span role="columnheader" class="p' + p.k + '"><i class="swatch"></i>' +
+          names.querySelector('[data-k="' + p.k + '"]').innerHTML + '</span>';
+      }).join('');
+      heat.appendChild(head);
+      for (var l = 0; l < LAYERS; l++) {
+        var row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'heat-row';
+        row.setAttribute('role', 'row');
+        row.dataset.layer = l + 1;
+        row.innerHTML = '<span role="rowheader">' + (l + 1) + '</span>' + protos[0].map(function (p) {
+          return '<span role="cell" class="heat-cell p' + p.k + '"></span>';
+        }).join('');
+        row.addEventListener('click', function () {
+          layerInput.value = this.dataset.layer;
+          update();
+        });
+        heat.appendChild(row);
+      }
+      heat.style.setProperty('--cols', protos[0].length);
     }
 
     function update() {
-      var deg = Number(slider.value);
-      layers.forEach(function (layer) {
-        var env = embed(deg, layer.shallow);
-        var result = route(layer, env);
-        layer.env.setAttribute('cx', env[0] * R);
-        layer.env.setAttribute('cy', env[1] * R);
-        layer.protos.forEach(function (p, i) {
-          var w = result.weights[i];
-          p.dot.setAttribute('cx', p.v[0] * R);
-          p.dot.setAttribute('cy', p.v[1] * R);
-          p.link.setAttribute('x1', env[0] * R);
-          p.link.setAttribute('y1', env[1] * R);
-          p.link.setAttribute('x2', p.v[0] * R);
-          p.link.setAttribute('y2', p.v[1] * R);
-          p.link.style.strokeWidth = (w * 9).toFixed(2);
-          p.link.style.opacity = w > 0 ? 0.85 : 0;
-          p.bar.classList.toggle('is-off', w === 0);
-          p.bar.querySelector('.meter-fill').style.setProperty('--w', w.toFixed(3));
-          p.bar.querySelector('.meter-val').textContent = Math.round(w * 100) + '%';
-        });
+      var layer = Number(layerInput.value) - 1;
+      out.layer.textContent = layer + 1;
+      out.steps.textContent = steps;
+
+      // 1. graph
+      var dist = hops();
+      nodes.forEach(function (node, i) {
+        node.classList.toggle('is-focus', i === focus);
+        node.classList.toggle('is-seen', dist[i] <= layer);
+        node.setAttribute('aria-pressed', String(i === focus));
       });
-      stepsOut.textContent = steps;
+      EDGES.forEach(function (e, i) {
+        edgeEls[i].classList.toggle('is-seen', dist[e[0]] <= layer && dist[e[1]] <= layer);
+      });
+      reach.dataset.current = layer + 1;
+
+      // 2. prototype space of this layer
+      var here = route(layer);
+      ringEls.env.setAttribute('cx', here.env[0] * R);
+      ringEls.env.setAttribute('cy', here.env[1] * R);
+      protos[layer].forEach(function (p, i) {
+        var w = here.weights[i];
+        ringEls.dots[i].setAttribute('cx', p.v[0] * R);
+        ringEls.dots[i].setAttribute('cy', p.v[1] * R);
+        var link = ringEls.links[i];
+        link.setAttribute('x1', here.env[0] * R);
+        link.setAttribute('y1', here.env[1] * R);
+        link.setAttribute('x2', p.v[0] * R);
+        link.setAttribute('y2', p.v[1] * R);
+        link.style.strokeWidth = (w * 9).toFixed(2);
+        link.style.opacity = w > 0 ? 0.85 : 0;
+      });
+
+      // 3. every layer's mix
+      var rows = heat.querySelectorAll('.heat-row[data-layer]');
+      for (var l = 0; l < LAYERS; l++) {
+        var weights = l === layer ? here.weights : route(l).weights;
+        var cells = rows[l].querySelectorAll('.heat-cell');
+        for (var c = 0; c < cells.length; c++) {
+          cells[c].style.setProperty('--w', weights[c].toFixed(3));
+          cells[c].textContent = Math.round(weights[c] * 100) + '%';
+        }
+        rows[l].classList.toggle('is-current', l === layer);
+        rows[l].setAttribute('aria-pressed', String(l === layer));
+      }
+    }
+
+    function setScene(button) {
+      for (var i = 0; i < scenes.length; i++) {
+        scenes[i].setAttribute('aria-pressed', String(scenes[i] === button));
+      }
+      angle = Number(button.dataset.angle);
+      button.dataset.nodes.split(' ').forEach(function (key, n) {
+        nodes[n].innerHTML = labels.querySelector('[data-k="' + key + '"]').innerHTML;
+      });
+      focus = 0;
+      update();
+    }
+
+    function reset() {
+      steps = 0;
+      protos = [];
+      for (var l = 0; l < LAYERS; l++) {
+        protos.push(HOME.map(function (deg, k) { return { v: embed(deg, l), k: k }; }));
+      }
+      root.querySelector('[data-act="augment"]').disabled = false;
+      buildModels();
+      update();
     }
 
     // Eq. 6: each prototype moves toward a blend of the prototypes similar to
     // it, by a step proportional to its similarity to the current environment.
     function refine() {
-      var deg = Number(slider.value);
-      layers.forEach(function (layer) {
-        var env = embed(deg, layer.shallow);
-        var old = layer.protos.map(function (p) { return p.v; });
-        layer.protos.forEach(function (p, j) {
-          var s = Math.max(0, dot(old[j], env));
+      protos.forEach(function (layerProtos, l) {
+        var env = embed(angle, l);
+        var old = layerProtos.map(function (p) { return p.v; });
+        layerProtos.forEach(function (p, j) {
+          var sim = Math.max(0, dot(old[j], env));
           var r = softmax(old.map(function (q) { return dot(old[j], q); }), TAU_R);
           var blend = [0, 0];
           old.forEach(function (q, k) {
             blend[0] += r[k] * q[0];
             blend[1] += r[k] * q[1];
           });
-          var step = ALPHA * s;
+          var step = ALPHA * sim;
           p.v = unit([(1 - step) * old[j][0] + step * blend[0], (1 - step) * old[j][1] + step * blend[1]]);
         });
       });
@@ -223,44 +330,27 @@
       update();
     }
 
-    // A new world model gets its own prototype at the current environment.
+    // A new world model registers its own prototype at the current environment.
     function augment() {
-      var deg = Number(slider.value);
-      layers.forEach(function (layer) {
-        layer.protos.push({ v: embed(deg, layer.shallow), k: 4 });
+      protos.forEach(function (layerProtos, l) {
+        layerProtos.push({ v: embed(angle, l), k: 4 });
       });
       root.querySelector('[data-act="augment"]').disabled = true;
-      build();
+      buildModels();
       update();
     }
 
-    slider.addEventListener('input', update);
+    for (var i = 0; i < scenes.length; i++) {
+      scenes[i].addEventListener('click', function () { setScene(this); });
+    }
+    layerInput.addEventListener('input', update);
     root.querySelector('[data-act="refine"]').addEventListener('click', refine);
     root.querySelector('[data-act="augment"]').addEventListener('click', augment);
     root.querySelector('[data-act="reset"]').addEventListener('click', reset);
 
-    // Dragging on the deep ring moves the environment too.
-    var deep = layers.filter(function (l) { return !l.shallow; })[0];
-    if (deep) {
-      var dragging = false;
-      var drag = function (e) {
-        var rect = deep.svg.getBoundingClientRect();
-        var x = e.clientX - rect.left - rect.width / 2;
-        var y = e.clientY - rect.top - rect.height / 2;
-        slider.value = Math.round((Math.atan2(y, x) * 180 / Math.PI + 360) % 360);
-        update();
-      };
-      deep.svg.addEventListener('pointerdown', function (e) {
-        dragging = true;
-        deep.svg.setPointerCapture(e.pointerId);
-        drag(e);
-      });
-      deep.svg.addEventListener('pointermove', function (e) { if (dragging) drag(e); });
-      deep.svg.addEventListener('pointerup', function () { dragging = false; });
-      deep.svg.addEventListener('pointercancel', function () { dragging = false; });
-    }
-
+    buildGraph();
     reset();
+    setScene(scenes[2]);
   }
 
   // ---- MuSix -------------------------------------------------------------

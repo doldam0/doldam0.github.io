@@ -52,45 +52,65 @@
     <header class="demo-head">
       <p class="demo-venue">ICLR 2026 <span class="demo-links"><a href="https://arxiv.org/abs/2601.22647">arXiv</a><a href="https://github.com/doldam0/tmow">Code</a></span></p>
       <h1>TMoW</h1>
-      <p class="demo-sub"><span class="t" lang="en">A router that keeps adjusting during the test</span><span class="t" lang="ko">테스트 중에도 계속 고쳐 쓰는 라우터</span><span class="t" lang="zh-Hans">测试时还在不断调整的路由器</span></p>
-      <p class="demo-intro t" lang="en">Every world model has a prototype. How close the current environment is to each prototype decides how the world models are mixed. Shallow layers use object-level prototypes and deep layers use scene-level ones, so each layer gets its own mix. The prototypes keep being refined while the agent is being tested.</p>
-<p class="demo-intro t" lang="ko">월드 모델마다 프로토타입이 하나씩 있고, 지금 환경이 어느 프로토타입과 가까운지에 따라 섞는 비율이 정해집니다. 얕은 층은 물체 수준, 깊은 층은 장면 수준의 프로토타입을 쓰기 때문에 층마다 비율이 다릅니다. 이 프로토타입은 테스트 중에도 계속 다듬어집니다.</p>
-<p class="demo-intro t" lang="zh-Hans">每个世界模型都有一个原型。当前环境离哪个原型近，就决定了各个世界模型怎么混合。浅层用物体级原型，深层用场景级原型，所以每一层的配比都不一样。这些原型在测试过程中还会继续被微调。</p>
+      <p class="demo-sub"><span class="t" lang="en">A different mix of world models at every layer</span><span class="t" lang="ko">층마다 다르게 섞는 월드 모델</span><span class="t" lang="zh-Hans">每一层用不同配比混合世界模型</span></p>
+      <p class="demo-intro t" lang="en">TMoW mixes world models in a different proportion at every layer. Shallow layers decide by looking at single objects, deep layers by looking at the whole scene. During the test it refines the prototypes those decisions rest on, and adds a world model when needed.</p>
+<p class="demo-intro t" lang="ko">TMoW는 월드 모델을 층마다 다른 비율로 섞습니다. 얕은 층은 물체 하나하나를, 깊은 층은 장면 전체를 보고 비율을 정합니다. 테스트 중에는 그 기준이 되는 프로토타입을 다듬고, 필요하면 월드 모델을 새로 추가합니다.</p>
+<p class="demo-intro t" lang="zh-Hans">TMoW 在每一层用不同的配比混合世界模型。浅层看单个物体来定配比，深层看整个场景来定。测试过程中，它会微调作为依据的原型，必要时再新增世界模型。</p>
     </header>
 
     <section class="stage" data-demo="tmow" aria-label="Interactive demo">
-      <p class="hint"><span class="t" lang="en">Drag the slider to change the environment, then press the buttons to see what the router does.</span><span class="t" lang="ko">슬라이더로 환경을 바꾼 다음, 버튼을 눌러 라우터가 어떻게 반응하는지 보세요.</span><span class="t" lang="zh-Hans">拖动滑块改变环境，再按按钮看看路由器怎么反应。</span></p>
+      <p class="hint"><span class="t" lang="en">Choose a scene and move through the layers.</span><span class="t" lang="ko">장면을 고르고 층을 옮겨 보세요.</span><span class="t" lang="zh-Hans">选一个场景，再逐层看看。</span></p>
       <div class="controls">
-        <label class="slider" for="tmow-env">
-          <span><span class="t" lang="en">Environment</span><span class="t" lang="ko">환경</span><span class="t" lang="zh-Hans">环境</span></span>
-          <input type="range" id="tmow-env" min="0" max="359" value="62" step="1">
+        <div class="presets" role="group" aria-label="Scene">
+          <button type="button" class="pill" data-scene="kitchen" data-angle="20" data-nodes="mug counter sink fridge microwave table chair" aria-pressed="false"><span class="t" lang="en">Kitchen</span><span class="t" lang="ko">부엌</span><span class="t" lang="zh-Hans">厨房</span></button>
+          <button type="button" class="pill" data-scene="office" data-angle="290" data-nodes="mug desk laptop lamp book bookshelf chair" aria-pressed="false"><span class="t" lang="en">Office</span><span class="t" lang="ko">서재</span><span class="t" lang="zh-Hans">书房</span></button>
+          <button type="button" class="pill" data-scene="studio" data-angle="335" data-nodes="mug desk laptop lamp bed microwave fridge" aria-pressed="false"><span class="t" lang="en">Studio flat (never seen)</span><span class="t" lang="ko">원룸 (처음 보는 집)</span><span class="t" lang="zh-Hans">单间公寓（没见过）</span></button>
+        </div>
+        <label class="slider" for="tmow-layer">
+          <span><span class="t" lang="en">Layer</span><span class="t" lang="ko">층</span><span class="t" lang="zh-Hans">层</span> <b data-out="layer">1</b></span>
+          <input type="range" id="tmow-layer" min="1" max="4" value="1" step="1">
         </label>
-        <button type="button" class="btn btn-solid" data-act="refine"><span class="t" lang="en">Act one step (refine prototypes)</span><span class="t" lang="ko">한 스텝 행동하기 (프로토타입 다듬기)</span><span class="t" lang="zh-Hans">行动一步（微调原型）</span></button>
-        <button type="button" class="btn" data-act="augment"><span class="t" lang="en">Add a world model from a few demos</span><span class="t" lang="ko">few-shot으로 새 월드 모델 추가</span><span class="t" lang="zh-Hans">用少量示例新增世界模型</span></button>
+      </div>
+
+      <div class="stage-grid stage-tmow">
+        <div class="panel">
+          <h2><span class="t" lang="en">What one layer sees</span><span class="t" lang="ko">층별 관측 범위</span><span class="t" lang="zh-Hans">每一层看到的范围</span></h2>
+          <div class="graph">
+            <svg class="graph-edges" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <p class="panel-sub reach" aria-live="polite">
+            <span data-l="1"><span class="t" lang="en">Layer 1: each object sees only itself.</span><span class="t" lang="ko">1층: 물체 하나만 봅니다.</span><span class="t" lang="zh-Hans">第 1 层：每个物体只看到自己。</span></span>
+            <span data-l="2"><span class="t" lang="en">Layer 2: it also sees its direct neighbours.</span><span class="t" lang="ko">2층: 바로 이웃한 물체까지 봅니다.</span><span class="t" lang="zh-Hans">第 2 层：还能看到直接相邻的物体。</span></span>
+            <span data-l="3"><span class="t" lang="en">Layer 3: it sees objects two steps away.</span><span class="t" lang="ko">3층: 두 칸 떨어진 물체까지 봅니다.</span><span class="t" lang="zh-Hans">第 3 层：能看到两步之外的物体。</span></span>
+            <span data-l="4"><span class="t" lang="en">Layer 4: it sees most of the scene.</span><span class="t" lang="ko">4층: 장면 대부분을 봅니다.</span><span class="t" lang="zh-Hans">第 4 层：能看到场景的大部分。</span></span>
+          </p>
+          <p class="panel-sub"><span class="t" lang="en">Select an object to change the starting point.</span><span class="t" lang="ko">물체를 누르면 기준 물체가 바뀝니다.</span><span class="t" lang="zh-Hans">点一个物体可以换起点。</span></p>
+        </div>
+
+        <div class="panel ring-panel">
+          <h2><span class="t" lang="en">Prototype space at this layer</span><span class="t" lang="ko">이 층의 프로토타입 공간</span><span class="t" lang="zh-Hans">这一层的原型空间</span></h2>
+          <svg class="ring" viewBox="-120 -120 240 240" role="img" aria-label="World model prototypes and the current environment at the selected layer"></svg>
+          <p class="legend">
+            <span class="key key-env"></span><span class="t" lang="en">current environment</span><span class="t" lang="ko">지금 환경</span><span class="t" lang="zh-Hans">当前环境</span>
+            <span class="key key-proto"></span><span class="t" lang="en">world model prototype</span><span class="t" lang="ko">월드 모델 프로토타입</span><span class="t" lang="zh-Hans">世界模型原型</span>
+          </p>
+        </div>
+
+        <div class="panel">
+          <h2><span class="t" lang="en">Mixing ratio at every layer</span><span class="t" lang="ko">층별 라우팅 비율</span><span class="t" lang="zh-Hans">每一层的路由配比</span></h2>
+          <div class="heat" role="table" aria-label="Routing weight of each world model at each layer"></div>
+          <p class="panel-sub"><span class="t" lang="en">Shallow layers mix evenly. Deep layers lean to the model that fits the scene.</span><span class="t" lang="ko">얕은 층은 고르게 섞이고, 깊은 층은 장면에 맞는 모델로 쏠립니다.</span><span class="t" lang="zh-Hans">浅层混合得均匀，深层偏向和场景匹配的模型。</span></p>
+        </div>
+      </div>
+
+      <div class="controls controls-minor">
+        <span class="controls-label"><span class="t" lang="en">During the test</span><span class="t" lang="ko">테스트 중</span><span class="t" lang="zh-Hans">测试过程中</span></span>
+        <button type="button" class="btn" data-act="refine"><span class="t" lang="en">Refine prototypes (one step)</span><span class="t" lang="ko">프로토타입 다듬기 (한 스텝)</span><span class="t" lang="zh-Hans">微调原型（一步）</span></button>
+        <button type="button" class="btn" data-act="augment"><span class="t" lang="en">Add a world model from a few demos</span><span class="t" lang="ko">few-shot으로 월드 모델 추가</span><span class="t" lang="zh-Hans">用少量示例新增世界模型</span></button>
         <button type="button" class="btn" data-act="reset"><span class="t" lang="en">Reset</span><span class="t" lang="ko">처음으로</span><span class="t" lang="zh-Hans">重置</span></button>
         <p class="counter"><span class="t" lang="en">Refinement steps</span><span class="t" lang="ko">다듬은 횟수</span><span class="t" lang="zh-Hans">微调次数</span>: <b data-out="steps">0</b></p>
       </div>
 
-      <div class="stage-grid stage-2">
-        <div class="panel ring-panel" data-layer="shallow">
-          <h2><span class="t" lang="en">Shallow layer: object level</span><span class="t" lang="ko">얕은 층: 물체 수준</span><span class="t" lang="zh-Hans">浅层：物体级</span></h2>
-          <p class="panel-sub"><span class="t" lang="en">Prototypes sit close together, so the mix is even.</span><span class="t" lang="ko">프로토타입이 서로 가까워서 고르게 섞입니다.</span><span class="t" lang="zh-Hans">原型挨得近，所以混合得比较平均。</span></p>
-          <svg class="ring" viewBox="-120 -120 240 240" role="img" aria-label="Prototypes and the current environment at the shallow layer"></svg>
-          <ul class="mixbars"></ul>
-        </div>
-        <div class="panel ring-panel" data-layer="deep">
-          <h2><span class="t" lang="en">Deep layer: scene level</span><span class="t" lang="ko">깊은 층: 장면 수준</span><span class="t" lang="zh-Hans">深层：场景级</span></h2>
-          <p class="panel-sub"><span class="t" lang="en">Prototypes spread apart, so the mix leans to the matching model.</span><span class="t" lang="ko">프로토타입이 흩어져 있어서 맞는 모델로 비중이 쏠립니다.</span><span class="t" lang="zh-Hans">原型分得开，所以权重会偏向匹配的那个模型。</span></p>
-          <svg class="ring" viewBox="-120 -120 240 240" role="img" aria-label="Prototypes and the current environment at the deep layer"></svg>
-          <ul class="mixbars"></ul>
-        </div>
-      </div>
-
-      <p class="legend">
-        <span class="key key-env"></span><span class="t" lang="en">current environment</span><span class="t" lang="ko">지금 환경</span><span class="t" lang="zh-Hans">当前环境</span>
-        <span class="key key-proto"></span><span class="t" lang="en">world model prototype</span><span class="t" lang="ko">월드 모델 프로토타입</span><span class="t" lang="zh-Hans">世界模型原型</span>
-        <span class="key key-new"></span><span class="t" lang="en">newly added world model</span><span class="t" lang="ko">새로 추가한 월드 모델</span><span class="t" lang="zh-Hans">新增的世界模型</span>
-      </p>
       <template id="tmow-names">
         <span data-k="0"><span class="t" lang="en">Kitchen</span><span class="t" lang="ko">부엌</span><span class="t" lang="zh-Hans">厨房</span></span>
         <span data-k="1"><span class="t" lang="en">Living room</span><span class="t" lang="ko">거실</span><span class="t" lang="zh-Hans">客厅</span></span>
@@ -98,33 +118,45 @@
         <span data-k="3"><span class="t" lang="en">Office</span><span class="t" lang="ko">서재</span><span class="t" lang="zh-Hans">书房</span></span>
         <span data-k="4"><span class="t" lang="en">New</span><span class="t" lang="ko">새 모델</span><span class="t" lang="zh-Hans">新模型</span></span>
       </template>
+      <template id="tmow-labels">
+        <span data-k="mug"><span class="t" lang="en">mug</span><span class="t" lang="ko">컵</span><span class="t" lang="zh-Hans">杯子</span></span>
+        <span data-k="counter"><span class="t" lang="en">counter</span><span class="t" lang="ko">조리대</span><span class="t" lang="zh-Hans">料理台</span></span>
+        <span data-k="sink"><span class="t" lang="en">sink</span><span class="t" lang="ko">싱크대</span><span class="t" lang="zh-Hans">水槽</span></span>
+        <span data-k="fridge"><span class="t" lang="en">fridge</span><span class="t" lang="ko">냉장고</span><span class="t" lang="zh-Hans">冰箱</span></span>
+        <span data-k="microwave"><span class="t" lang="en">microwave</span><span class="t" lang="ko">전자레인지</span><span class="t" lang="zh-Hans">微波炉</span></span>
+        <span data-k="table"><span class="t" lang="en">table</span><span class="t" lang="ko">식탁</span><span class="t" lang="zh-Hans">餐桌</span></span>
+        <span data-k="chair"><span class="t" lang="en">chair</span><span class="t" lang="ko">의자</span><span class="t" lang="zh-Hans">椅子</span></span>
+        <span data-k="desk"><span class="t" lang="en">desk</span><span class="t" lang="ko">책상</span><span class="t" lang="zh-Hans">书桌</span></span>
+        <span data-k="laptop"><span class="t" lang="en">laptop</span><span class="t" lang="ko">노트북</span><span class="t" lang="zh-Hans">笔记本电脑</span></span>
+        <span data-k="lamp"><span class="t" lang="en">lamp</span><span class="t" lang="ko">스탠드</span><span class="t" lang="zh-Hans">台灯</span></span>
+        <span data-k="bookshelf"><span class="t" lang="en">bookshelf</span><span class="t" lang="ko">책장</span><span class="t" lang="zh-Hans">书架</span></span>
+        <span data-k="book"><span class="t" lang="en">book</span><span class="t" lang="ko">책</span><span class="t" lang="zh-Hans">书</span></span>
+        <span data-k="bed"><span class="t" lang="en">bed</span><span class="t" lang="ko">침대</span><span class="t" lang="zh-Hans">床</span></span>
+      </template>
     </section>
 
     <section class="how" aria-labelledby="how-h">
       <h2 id="how-h"><span class="t" lang="en">How it works</span><span class="t" lang="ko">동작 원리</span><span class="t" lang="zh-Hans">工作原理</span></h2>
       <ol class="steps">
         <li>
-          <h3><span class="t" lang="en">A different mix at every layer</span><span class="t" lang="ko">층마다 다른 라우팅</span><span class="t" lang="zh-Hans">每一层的配比都不同</span></h3>
-          <p class="t" lang="en">At shallow layers the prototypes are close together. Picking up a cup or opening a door works much the same in any home, so several world models are mixed evenly. Deeper down the prototypes spread out, and the weight moves to the model that fits the current scene.</p>
-<p class="t" lang="ko">얕은 층에서는 프로토타입들이 서로 가깝습니다. 컵을 집거나 문을 여는 방식은 어느 집이나 비슷하기 때문입니다. 그래서 여러 월드 모델을 고르게 섞습니다. 깊은 층으로 갈수록 프로토타입이 흩어지고, 지금 장면에 맞는 모델에 비중이 쏠립니다.</p>
-<p class="t" lang="zh-Hans">浅层的原型彼此很近。拿杯子、开门这些动作在谁家都差不多，所以几个世界模型会被平均地混在一起。越往深层原型越分散，权重就集中到和当前场景匹配的模型上。</p>
+          <h3><span class="t" lang="en">Each layer sees further</span><span class="t" lang="ko">층이 깊어질수록 넓어지는 범위</span><span class="t" lang="zh-Hans">越深的层看得越远</span></h3>
+          <p class="t" lang="en">An observation comes in as a graph of objects and their relations. At every layer each object gathers information from its neighbours, so shallow layers describe objects and deep layers describe the scene.</p>
+<p class="t" lang="ko">관측은 물체와 관계로 이루어진 그래프로 들어옵니다. 층을 하나 지날 때마다 각 물체가 이웃의 정보를 모으기 때문에, 얕은 층의 표현은 물체 수준이고 깊은 층의 표현은 장면 수준입니다.</p>
+<p class="t" lang="zh-Hans">观测以“物体加关系”的图的形式输入。每过一层，每个物体都会汇集邻居的信息，所以浅层的表示是物体级的，深层的表示是场景级的。</p>
         </li>
         <li>
-          <h3><span class="t" lang="en">Refine the prototypes during the test</span><span class="t" lang="ko">테스트 중 프로토타입 다듬기</span><span class="t" lang="zh-Hans">测试时微调原型</span></h3>
-          <p class="t" lang="en">While the agent interacts with the environment, each prototype moves toward a blend of the prototypes similar to it. The more a prototype resembles the current environment, the further it moves. The routing adapts with no demonstrations.</p>
-<p class="t" lang="ko">에이전트가 환경과 상호작용하는 동안, 각 프로토타입은 자기와 비슷한 프로토타입들을 섞은 지점 쪽으로 움직입니다. 지금 환경과 닮은 프로토타입일수록 더 많이 움직입니다. 데모 데이터 없이도 라우팅이 새 환경에 맞춰집니다.</p>
-<p class="t" lang="zh-Hans">智能体和环境交互的过程中，每个原型都会朝着“与它相似的原型的混合点”移动。和当前环境越像的原型，移动得越多。不需要任何示例数据，路由就能适应新环境。</p>
+          <h3><span class="t" lang="en">A separate mix at every layer</span><span class="t" lang="ko">층마다 따로 정하는 비율</span><span class="t" lang="zh-Hans">每一层单独决定配比</span></h3>
+          <p class="t" lang="en">At each layer the current environment is compared with every world model's prototype by cosine similarity, and a softmax over the top three sets the mix. Handling objects is much the same in any home, so shallow layers mix evenly. Deep layers lean to the model that fits the scene.</p>
+<p class="t" lang="ko">각 층에서 지금 환경의 표현과 월드 모델별 프로토타입의 코사인 유사도를 구하고, 상위 3개에 softmax를 적용해 섞는 비율을 정합니다. 물체를 다루는 방식은 어느 집이나 비슷해서 얕은 층은 고르게 섞이고, 깊은 층은 지금 장면에 맞는 모델로 쏠립니다.</p>
+<p class="t" lang="zh-Hans">每一层都用余弦相似度比较当前环境和各个世界模型的原型，再对前三名做 softmax 得到配比。操作物体的方式在谁家都差不多，所以浅层混合得均匀；深层则偏向和当前场景匹配的模型。</p>
         </li>
         <li>
-          <h3><span class="t" lang="en">Add a new world model</span><span class="t" lang="ko">새 월드 모델 추가</span><span class="t" lang="zh-Hans">新增世界模型</span></h3>
-          <p class="t" lang="en">If the existing models cannot cover an environment, a new world model is made from a few demonstrations. It does not start from scratch. It starts as the existing models mixed in the current routing proportions, and its prototype is registered alongside.</p>
-<p class="t" lang="ko">기존 모델로 감당하기 어려운 환경이면 few-shot 데모 몇 개로 새 월드 모델을 만듭니다. 처음부터 학습하지 않고, 지금 라우팅 비율대로 기존 모델들을 섞은 것에서 출발합니다. 새 모델의 프로토타입도 함께 등록됩니다.</p>
-<p class="t" lang="zh-Hans">如果现有模型应付不了某个环境，就用少量示例做一个新的世界模型。它不是从零开始训练，而是从“按当前路由配比混合现有模型”的结果出发，同时登记它自己的原型。</p>
+          <h3><span class="t" lang="en">Refining and adding during the test</span><span class="t" lang="ko">테스트 중 다듬기와 모델 추가</span><span class="t" lang="zh-Hans">测试中的微调与新增</span></h3>
+          <p class="t" lang="en">While the agent interacts with the environment, the prototypes shift a little at a time so the routing fits the new environment. If that is not enough, a new world model is made from a few demonstrations, starting from the existing models mixed in the current proportions.</p>
+<p class="t" lang="ko">환경과 상호작용하는 동안 프로토타입을 조금씩 옮겨 라우팅을 새 환경에 맞춥니다. 그래도 부족하면 few-shot 데모로 새 월드 모델을 만듭니다. 새 모델은 지금 비율대로 기존 모델을 섞은 것에서 출발합니다.</p>
+<p class="t" lang="zh-Hans">智能体和环境交互时，原型会一点点移动，让路由适应新环境。如果还不够，就用少量示例做一个新的世界模型，它从“按当前配比混合现有模型”的结果出发。</p>
         </li>
       </ol>
-      <p class="demo-note t" lang="en">The angle on each circle is the embedding direction flattened to two dimensions. As in the paper, similarity is cosine similarity and the mix is a softmax over the top three. The numbers themselves are illustrative.</p>
-<p class="demo-note t" lang="ko">원 위의 각도는 임베딩 방향을 2차원으로 줄여 그린 것입니다. 유사도는 코사인 유사도, 비율은 상위 3개에 softmax를 적용한 값으로 논문과 같은 방식입니다. 숫자 자체는 예시입니다.</p>
-<p class="demo-note t" lang="zh-Hans">圆上的角度是把嵌入方向压到二维画出来的。和论文一样，相似度用余弦相似度，配比是对前三名做 softmax。具体数字只是示例。</p>
     </section>
 
     <nav class="pager" aria-label="Other demos">
