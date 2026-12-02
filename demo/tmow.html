@@ -52,14 +52,14 @@
     <header class="demo-head">
       <p class="demo-venue">ICLR 2026 <span class="demo-links"><a href="https://arxiv.org/abs/2601.22647">arXiv</a><a href="https://github.com/doldam0/tmow">Code</a></span></p>
       <h1>TMoW</h1>
-      <p class="demo-sub"><span class="t" lang="en">A different mix of world models at every layer</span><span class="t" lang="ko">층마다 다르게 섞는 월드 모델</span><span class="t" lang="zh-Hans">每一层用不同配比混合世界模型</span></p>
-      <p class="demo-intro t" lang="en">TMoW mixes world models in a different proportion at every layer. Shallow layers decide by looking at single objects, deep layers by looking at the whole scene. During the test it refines the prototypes those decisions rest on, and adds a world model when needed.</p>
-<p class="demo-intro t" lang="ko">TMoW는 월드 모델을 층마다 다른 비율로 섞습니다. 얕은 층은 물체 하나하나를, 깊은 층은 장면 전체를 보고 비율을 정합니다. 테스트 중에는 그 기준이 되는 프로토타입을 다듬고, 필요하면 월드 모델을 새로 추가합니다.</p>
-<p class="demo-intro t" lang="zh-Hans">TMoW 在每一层用不同的配比混合世界模型。浅层看单个物体来定配比，深层看整个场景来定。测试过程中，它会微调作为依据的原型，必要时再新增世界模型。</p>
+      <p class="demo-sub"><span class="t" lang="en">A different mix of world models at every LLM layer</span><span class="t" lang="ko">LLM 레이어마다 다르게 섞는 월드 모델</span><span class="t" lang="zh-Hans">LLM 的每一层用不同配比混合世界模型</span></p>
+      <p class="demo-intro t" lang="en">Each world model is a LoRA adapter on a frozen LLM. TMoW mixes them in a different proportion at every LLM layer. Shallow layers decide by looking at single objects, deep layers by looking at the whole scene. During the test it refines the prototypes those decisions rest on, and adds a world model when needed.</p>
+<p class="demo-intro t" lang="ko">월드 모델은 고정된 LLM에 붙는 LoRA 어댑터입니다. TMoW는 이 어댑터들을 LLM 레이어마다 다른 비율로 섞습니다. 얕은 레이어는 물체 하나하나를, 깊은 레이어는 장면 전체를 보고 비율을 정합니다. 테스트 중에는 그 기준이 되는 프로토타입을 다듬고, 필요하면 월드 모델을 새로 추가합니다.</p>
+<p class="demo-intro t" lang="zh-Hans">每个世界模型都是挂在冻结 LLM 上的 LoRA 适配器。TMoW 在 LLM 的每一层用不同的配比混合它们。浅层看单个物体来定配比，深层看整个场景来定。测试过程中，它会微调作为依据的原型，必要时再新增世界模型。</p>
     </header>
 
     <section class="stage" data-demo="tmow" aria-label="Interactive demo">
-      <p class="hint"><span class="t" lang="en">Choose a scene and move through the layers.</span><span class="t" lang="ko">장면을 고르고 층을 옮겨 보세요.</span><span class="t" lang="zh-Hans">选一个场景，再逐层看看。</span></p>
+      <p class="hint"><span class="t" lang="en">Choose a scene and move through the LLM layers.</span><span class="t" lang="ko">장면을 고르고 LLM 레이어를 옮겨 보세요.</span><span class="t" lang="zh-Hans">选一个场景，再逐层看看 LLM。</span></p>
       <div class="controls">
         <div class="presets" role="group" aria-label="Scene">
           <button type="button" class="pill" data-scene="kitchen" data-angle="20" data-nodes="mug counter sink fridge microwave table chair" aria-pressed="false"><span class="t" lang="en">Kitchen</span><span class="t" lang="ko">부엌</span><span class="t" lang="zh-Hans">厨房</span></button>
@@ -67,28 +67,28 @@
           <button type="button" class="pill" data-scene="studio" data-angle="335" data-nodes="mug desk laptop lamp bed microwave fridge" aria-pressed="false"><span class="t" lang="en">Studio flat (never seen)</span><span class="t" lang="ko">원룸 (처음 보는 집)</span><span class="t" lang="zh-Hans">单间公寓（没见过）</span></button>
         </div>
         <label class="slider" for="tmow-layer">
-          <span><span class="t" lang="en">Layer</span><span class="t" lang="ko">층</span><span class="t" lang="zh-Hans">层</span> <b data-out="layer">1</b></span>
+          <span><span class="t" lang="en">LLM layer</span><span class="t" lang="ko">LLM 레이어</span><span class="t" lang="zh-Hans">LLM 层</span> <b data-out="layer">1</b></span>
           <input type="range" id="tmow-layer" min="1" max="4" value="1" step="1">
         </label>
       </div>
 
       <div class="stage-grid stage-tmow">
         <div class="panel">
-          <h2><span class="t" lang="en">What one layer sees</span><span class="t" lang="ko">층별 관측 범위</span><span class="t" lang="zh-Hans">每一层看到的范围</span></h2>
+          <h2><span class="t" lang="en">What the router sees at this layer</span><span class="t" lang="ko">라우터가 이 레이어에서 보는 범위</span><span class="t" lang="zh-Hans">路由器在这一层看到的范围</span></h2>
           <div class="graph">
             <svg class="graph-edges" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
           <p class="panel-sub reach" aria-live="polite">
-            <span data-l="1"><span class="t" lang="en">Layer 1: each object sees only itself.</span><span class="t" lang="ko">1층: 물체 하나만 봅니다.</span><span class="t" lang="zh-Hans">第 1 层：每个物体只看到自己。</span></span>
-            <span data-l="2"><span class="t" lang="en">Layer 2: it also sees its direct neighbours.</span><span class="t" lang="ko">2층: 바로 이웃한 물체까지 봅니다.</span><span class="t" lang="zh-Hans">第 2 层：还能看到直接相邻的物体。</span></span>
-            <span data-l="3"><span class="t" lang="en">Layer 3: it sees objects two steps away.</span><span class="t" lang="ko">3층: 두 칸 떨어진 물체까지 봅니다.</span><span class="t" lang="zh-Hans">第 3 层：能看到两步之外的物体。</span></span>
-            <span data-l="4"><span class="t" lang="en">Layer 4: it sees most of the scene.</span><span class="t" lang="ko">4층: 장면 대부분을 봅니다.</span><span class="t" lang="zh-Hans">第 4 层：能看到场景的大部分。</span></span>
+            <span data-l="1"><span class="t" lang="en">Layer 1: each object sees only itself.</span><span class="t" lang="ko">레이어 1: 물체 하나만 봅니다.</span><span class="t" lang="zh-Hans">第 1 层：每个物体只看到自己。</span></span>
+            <span data-l="2"><span class="t" lang="en">Layer 2: it also sees its direct neighbours.</span><span class="t" lang="ko">레이어 2: 바로 이웃한 물체까지 봅니다.</span><span class="t" lang="zh-Hans">第 2 层：还能看到直接相邻的物体。</span></span>
+            <span data-l="3"><span class="t" lang="en">Layer 3: it sees objects two steps away.</span><span class="t" lang="ko">레이어 3: 두 칸 떨어진 물체까지 봅니다.</span><span class="t" lang="zh-Hans">第 3 层：能看到两步之外的物体。</span></span>
+            <span data-l="4"><span class="t" lang="en">Layer 4: it sees most of the scene.</span><span class="t" lang="ko">레이어 4: 장면 대부분을 봅니다.</span><span class="t" lang="zh-Hans">第 4 层：能看到场景的大部分。</span></span>
           </p>
           <p class="panel-sub"><span class="t" lang="en">Select an object to change the starting point.</span><span class="t" lang="ko">물체를 누르면 기준 물체가 바뀝니다.</span><span class="t" lang="zh-Hans">点一个物体可以换起点。</span></p>
         </div>
 
         <div class="panel ring-panel">
-          <h2><span class="t" lang="en">Prototype space at this layer</span><span class="t" lang="ko">이 층의 프로토타입 공간</span><span class="t" lang="zh-Hans">这一层的原型空间</span></h2>
+          <h2><span class="t" lang="en">Prototype space at this layer</span><span class="t" lang="ko">이 레이어의 프로토타입 공간</span><span class="t" lang="zh-Hans">这一层的原型空间</span></h2>
           <svg class="ring" viewBox="-120 -120 240 240" role="img" aria-label="World model prototypes and the current environment at the selected layer"></svg>
           <p class="legend">
             <span class="key key-env"></span><span class="t" lang="en">current environment</span><span class="t" lang="ko">지금 환경</span><span class="t" lang="zh-Hans">当前环境</span>
@@ -97,9 +97,9 @@
         </div>
 
         <div class="panel">
-          <h2><span class="t" lang="en">Mixing ratio at every layer</span><span class="t" lang="ko">층별 라우팅 비율</span><span class="t" lang="zh-Hans">每一层的路由配比</span></h2>
-          <div class="heat" role="table" aria-label="Routing weight of each world model at each layer"></div>
-          <p class="panel-sub"><span class="t" lang="en">Shallow layers mix evenly. Deep layers lean to the model that fits the scene.</span><span class="t" lang="ko">얕은 층은 고르게 섞이고, 깊은 층은 장면에 맞는 모델로 쏠립니다.</span><span class="t" lang="zh-Hans">浅层混合得均匀，深层偏向和场景匹配的模型。</span></p>
+          <h2><span class="t" lang="en">World model mix inside the LLM</span><span class="t" lang="ko">LLM 레이어별 월드 모델 조합</span><span class="t" lang="zh-Hans">LLM 各层的世界模型配比</span></h2>
+          <div class="llm"></div>
+          <p class="panel-sub"><span class="t" lang="en">Shallow layers mix evenly. Deep layers lean to the model that fits the scene.</span><span class="t" lang="ko">얕은 레이어는 고르게 섞이고, 깊은 레이어는 장면에 맞는 모델로 쏠립니다.</span><span class="t" lang="zh-Hans">浅层混合得均匀，深层偏向和场景匹配的模型。</span></p>
         </div>
       </div>
 
@@ -111,6 +111,13 @@
         <p class="counter"><span class="t" lang="en">Steps</span><span class="t" lang="ko">스텝</span><span class="t" lang="zh-Hans">步数</span>: <b data-out="steps">0</b></p>
       </div>
 
+      <template id="tmow-llm">
+        <span data-k="out"><span class="t" lang="en">Action</span><span class="t" lang="ko">행동</span><span class="t" lang="zh-Hans">动作</span></span>
+        <span data-k="in"><span class="t" lang="en">Instruction + observation</span><span class="t" lang="ko">지시문 + 관측</span><span class="t" lang="zh-Hans">指令 + 观测</span></span>
+        <span data-k="layer"><span class="t" lang="en">Layer</span><span class="t" lang="ko">레이어</span><span class="t" lang="zh-Hans">第</span></span>
+        <span data-k="base"><span class="t" lang="en">Base LLM (frozen)</span><span class="t" lang="ko">기본 LLM (고정)</span><span class="t" lang="zh-Hans">基础 LLM（冻结）</span></span>
+        <span data-k="lora"><span class="t" lang="en">world models (LoRA)</span><span class="t" lang="ko">월드 모델 (LoRA)</span><span class="t" lang="zh-Hans">世界模型（LoRA）</span></span>
+      </template>
       <template id="tmow-names">
         <span data-k="0"><span class="t" lang="en">Kitchen</span><span class="t" lang="ko">부엌</span><span class="t" lang="zh-Hans">厨房</span></span>
         <span data-k="1"><span class="t" lang="en">Living room</span><span class="t" lang="ko">거실</span><span class="t" lang="zh-Hans">客厅</span></span>
@@ -139,16 +146,16 @@
       <h2 id="how-h"><span class="t" lang="en">How it works</span><span class="t" lang="ko">동작 원리</span><span class="t" lang="zh-Hans">工作原理</span></h2>
       <ol class="steps">
         <li>
-          <h3><span class="t" lang="en">Each layer sees further</span><span class="t" lang="ko">층이 깊어질수록 넓어지는 범위</span><span class="t" lang="zh-Hans">越深的层看得越远</span></h3>
-          <p class="t" lang="en">An observation comes in as a graph of objects and their relations. At every layer each object gathers information from its neighbours, so shallow layers describe objects and deep layers describe the scene.</p>
-<p class="t" lang="ko">관측은 물체와 관계로 이루어진 그래프로 들어옵니다. 층을 하나 지날 때마다 각 물체가 이웃의 정보를 모으기 때문에, 얕은 층의 표현은 물체 수준이고 깊은 층의 표현은 장면 수준입니다.</p>
-<p class="t" lang="zh-Hans">观测以“物体加关系”的图的形式输入。每过一层，每个物体都会汇集邻居的信息，所以浅层的表示是物体级的，深层的表示是场景级的。</p>
+          <h3><span class="t" lang="en">Each layer sees further</span><span class="t" lang="ko">레이어가 깊어질수록 넓어지는 범위</span><span class="t" lang="zh-Hans">越深的层看得越远</span></h3>
+          <p class="t" lang="en">An observation comes in as a graph of objects and their relations. The router is layered alongside the LLM. At every layer each object gathers information from its neighbours, so shallow layers describe objects and deep layers describe the scene.</p>
+<p class="t" lang="ko">관측은 물체와 관계로 이루어진 그래프로 들어옵니다. 라우터도 LLM과 나란히 레이어를 쌓습니다. 레이어를 하나 지날 때마다 각 물체가 이웃의 정보를 모으기 때문에, 얕은 레이어의 표현은 물체 수준이고 깊은 레이어의 표현은 장면 수준입니다.</p>
+<p class="t" lang="zh-Hans">观测以“物体加关系”的图的形式输入。路由器和 LLM 一样是分层的。每过一层，每个物体都会汇集邻居的信息，所以浅层的表示是物体级的，深层的表示是场景级的。</p>
         </li>
         <li>
-          <h3><span class="t" lang="en">A separate mix at every layer</span><span class="t" lang="ko">층마다 따로 정하는 비율</span><span class="t" lang="zh-Hans">每一层单独决定配比</span></h3>
-          <p class="t" lang="en">At each layer the current environment is compared with every world model's prototype by cosine similarity, and a softmax over the top three sets the mix. Handling objects is much the same in any home, so shallow layers mix evenly. Deep layers lean to the model that fits the scene.</p>
-<p class="t" lang="ko">각 층에서 지금 환경의 표현과 월드 모델별 프로토타입의 코사인 유사도를 구하고, 상위 3개에 softmax를 적용해 섞는 비율을 정합니다. 물체를 다루는 방식은 어느 집이나 비슷해서 얕은 층은 고르게 섞이고, 깊은 층은 지금 장면에 맞는 모델로 쏠립니다.</p>
-<p class="t" lang="zh-Hans">每一层都用余弦相似度比较当前环境和各个世界模型的原型，再对前三名做 softmax 得到配比。操作物体的方式在谁家都差不多，所以浅层混合得均匀；深层则偏向和当前场景匹配的模型。</p>
+          <h3><span class="t" lang="en">A separate mix at every LLM layer</span><span class="t" lang="ko">LLM 레이어마다 따로 정하는 비율</span><span class="t" lang="zh-Hans">LLM 每一层单独决定配比</span></h3>
+          <p class="t" lang="en">At each layer the current environment is compared with every world model's prototype by cosine similarity, and a softmax over the top three sets the mix. That LLM layer then uses the LoRA adapters in those proportions. Handling objects is much the same in any home, so shallow layers mix evenly. Deep layers lean to the model that fits the scene.</p>
+<p class="t" lang="ko">각 레이어에서 지금 환경의 표현과 월드 모델별 프로토타입의 코사인 유사도를 구하고, 상위 3개에 softmax를 적용합니다. LLM의 그 레이어에서는 이 비율대로 LoRA 어댑터를 섞어 씁니다. 물체를 다루는 방식은 어느 집이나 비슷해서 얕은 레이어는 고르게 섞이고, 깊은 레이어는 지금 장면에 맞는 모델로 쏠립니다.</p>
+<p class="t" lang="zh-Hans">每一层都用余弦相似度比较当前环境和各个世界模型的原型，再对前三名做 softmax 得到配比，LLM 的这一层就按这个配比混合 LoRA 适配器。操作物体的方式在谁家都差不多，所以浅层混合得均匀；深层则偏向和当前场景匹配的模型。</p>
         </li>
         <li>
           <h3><span class="t" lang="en">Refining and adding during the test</span><span class="t" lang="ko">테스트 중 다듬기와 모델 추가</span><span class="t" lang="zh-Hans">测试中的微调与新增</span></h3>

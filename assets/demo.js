@@ -118,7 +118,8 @@
     var edgesSvg = root.querySelector('.graph-edges');
     var reach = root.querySelector('.reach');
     var ring = root.querySelector('.ring');
-    var heat = root.querySelector('.heat');
+    var llm = root.querySelector('.llm');
+    var text = document.getElementById('tmow-llm').content;
     var out = {};
     Array.prototype.forEach.call(root.querySelectorAll('[data-out]'), function (el) {
       out[el.dataset.out] = el;
@@ -202,7 +203,6 @@
 
     function buildModels() {
       ring.textContent = '';
-      heat.textContent = '';
       ringEls = { links: [], dots: [] };
       make('circle', { class: 'ring-line', r: R }, ring);
       protos[0].forEach(function (p) {
@@ -213,30 +213,42 @@
       });
       ringEls.env = make('circle', { class: 'ring-env', r: 11 }, ring);
 
-      var head = document.createElement('div');
-      head.className = 'heat-row heat-head';
-      head.setAttribute('role', 'row');
-      head.innerHTML = '<span role="columnheader"></span>' + protos[0].map(function (p) {
-        return '<span role="columnheader" class="p' + p.k + '"><i class="swatch"></i>' +
+      // The LLM, drawn bottom-up: input, its layers, output. Every layer is the
+      // frozen base plus the LoRA world models mixed by that layer's weights.
+      function label(key) { return text.querySelector('[data-k="' + key + '"]').innerHTML; }
+      llm.textContent = '';
+      var legend = document.createElement('p');
+      legend.className = 'llm-legend';
+      legend.innerHTML = protos[0].map(function (p) {
+        return '<span class="p' + p.k + '"><i class="swatch"></i>' +
           names.querySelector('[data-k="' + p.k + '"]').innerHTML + '</span>';
       }).join('');
-      heat.appendChild(head);
-      for (var l = 0; l < LAYERS; l++) {
+      llm.appendChild(legend);
+      var top = document.createElement('p');
+      top.className = 'llm-io';
+      top.innerHTML = label('out');
+      llm.appendChild(top);
+      for (var l = LAYERS - 1; l >= 0; l--) {
         var row = document.createElement('button');
         row.type = 'button';
-        row.className = 'heat-row';
-        row.setAttribute('role', 'row');
+        row.className = 'llm-layer';
         row.dataset.layer = l + 1;
-        row.innerHTML = '<span role="rowheader">' + (l + 1) + '</span>' + protos[0].map(function (p) {
-          return '<span role="cell" class="heat-cell p' + p.k + '"></span>';
-        }).join('');
+        row.innerHTML =
+          '<span class="llm-name">' + label('layer') + ' ' + (l + 1) + '</span>' +
+          '<span class="llm-base">' + label('base') + '</span>' +
+          '<span class="llm-mix">' + protos[0].map(function (p) {
+            return '<span class="llm-seg p' + p.k + '"></span>';
+          }).join('') + '</span>';
         row.addEventListener('click', function () {
           layerInput.value = this.dataset.layer;
           update();
         });
-        heat.appendChild(row);
+        llm.appendChild(row);
       }
-      heat.style.setProperty('--cols', protos[0].length);
+      var bottom = document.createElement('p');
+      bottom.className = 'llm-io';
+      bottom.innerHTML = label('in');
+      llm.appendChild(bottom);
     }
 
     function update() {
@@ -273,17 +285,18 @@
         link.style.opacity = w > 0 ? 0.85 : 0;
       });
 
-      // 3. every layer's mix
-      var rows = heat.querySelectorAll('.heat-row[data-layer]');
-      for (var l = 0; l < LAYERS; l++) {
+      // 3. every LLM layer's mix
+      var rows = llm.querySelectorAll('.llm-layer');
+      for (var r = 0; r < rows.length; r++) {
+        var l = Number(rows[r].dataset.layer) - 1;
         var weights = l === layer ? here.weights : route(l).weights;
-        var cells = rows[l].querySelectorAll('.heat-cell');
-        for (var c = 0; c < cells.length; c++) {
-          cells[c].style.setProperty('--w', weights[c].toFixed(3));
-          cells[c].textContent = Math.round(weights[c] * 100) + '%';
+        var segs = rows[r].querySelectorAll('.llm-seg');
+        for (var c = 0; c < segs.length; c++) {
+          segs[c].style.flexGrow = weights[c].toFixed(3);
+          segs[c].textContent = weights[c] >= 0.14 ? Math.round(weights[c] * 100) + '%' : '';
         }
-        rows[l].classList.toggle('is-current', l === layer);
-        rows[l].setAttribute('aria-pressed', String(l === layer));
+        rows[r].classList.toggle('is-current', l === layer);
+        rows[r].setAttribute('aria-pressed', String(l === layer));
       }
     }
 
