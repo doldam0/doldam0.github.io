@@ -11,7 +11,9 @@ GitHub Pages serves the files as they are (`.nojekyll`).
 - To add a paper, copy one `<li class="pub">` block in the Publications
   list and put it at the top. Titles and authors are written once, in English.
 - `assets/style.css` has the colors and type as variables at the top.
-- `assets/site.js` only switches the visible language.
+- `assets/site.js` handles the language switch, the menu, and the animations.
+- `demo/` has one interactive page per method (WorMI, TMoW, MuSix). Their
+  styles and logic are in `assets/demo.css` and `assets/demo.js`.
 
 ## Preview
 

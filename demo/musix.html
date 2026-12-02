@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MuSix demo | Jinwoo Jang</title>
+  <meta name="description" content="Interactive demo of MuSix: mixing world models across scales according to how unfamiliar the situation is.">
+  <meta name="author" content="Jinwoo Jang">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://doldam0.github.io/demo/musix.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/site.js"></script>
+  <script src="../assets/demo.js" defer></script>
+</head>
+<body class="demo-page">
+  <a class="skip" href="#main"><span class="t" lang="en">Skip to content</span><span class="t" lang="ko">본문으로 건너뛰기</span><span class="t" lang="zh-Hans">跳到正文</span></a>
+
+  <header class="nav" id="nav">
+    <div class="nav-bar">
+      <a class="brand" href="../">Jinwoo Jang</a>
+
+      <nav class="menu" id="menu" aria-label="Demos">
+        <a href="../"><span class="t" lang="en">Home</span><span class="t" lang="ko">홈</span><span class="t" lang="zh-Hans">首页</span></a>
+        <a href="wormi.html">WorMI</a>
+        <a href="tmow.html">TMoW</a>
+        <a href="musix.html" aria-current="true">MuSix</a>
+      </nav>
+
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" value="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" value="ko" lang="ko" aria-pressed="false" aria-label="한국어">한</button>
+        <button type="button" value="zh" lang="zh-Hans" aria-pressed="false" aria-label="中文">中</button>
+      </div>
+
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="t" lang="en">Menu</span><span class="t" lang="ko">메뉴</span><span class="t" lang="zh-Hans">菜单</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap demo-main">
+    <header class="demo-head">
+      <p class="demo-venue">ECCV 2026 <span class="demo-links"><a href="https://doi.org/10.1007/978-3-032-37029-7_31">Paper</a><a href="https://arxiv.org/abs/2607.00457">arXiv</a></span></p>
+      <h1>MuSix</h1>
+      <p class="demo-sub"><span class="t" lang="en">Change the scale of reasoning with how unfamiliar things are</span><span class="t" lang="ko">낯선 정도에 따라 생각의 스케일 바꾸기</span><span class="t" lang="zh-Hans">按陌生程度切换思考的尺度</span></p>
+      <p class="demo-intro t" lang="en">In a familiar situation, low-scale world models that capture physical dynamics are enough. When fire spreads or the agent walks into a room it has never seen, the weight moves to more abstract, high-scale world models. How unfamiliar the moment is gets measured as the distance between recent experience and the current observation.</p>
+<p class="demo-intro t" lang="ko">익숙한 상황에서는 물리적인 움직임을 다루는 낮은 스케일의 월드 모델이면 충분합니다. 불이 번지거나 처음 보는 방에 들어서면, 더 추상적인 높은 스케일의 월드 모델로 비중을 옮깁니다. 얼마나 낯선지는 최근 경험과 지금 관측 사이의 거리로 잽니다.</p>
+<p class="demo-intro t" lang="zh-Hans">在熟悉的场合，处理物理动态的低尺度世界模型就够用了。一旦起火，或者走进没见过的房间，权重就转向更抽象的高尺度世界模型。有多陌生，用最近的经验和当前观测之间的距离来衡量。</p>
+    </header>
+
+    <section class="stage" data-demo="musix" aria-label="Interactive demo">
+      <p class="hint"><span class="t" lang="en">Press a button to change the environment and watch the distance, the weights, and the memories respond.</span><span class="t" lang="ko">버튼으로 환경을 바꾸고, 거리와 비중과 기억이 어떻게 따라 움직이는지 보세요.</span><span class="t" lang="zh-Hans">按按钮改变环境，看距离、权重和记忆怎么跟着变化。</span></p>
+      <div class="controls">
+        <button type="button" class="btn btn-solid" data-act="fire"><span class="t" lang="en">Fire spreads</span><span class="t" lang="ko">불이 번진다</span><span class="t" lang="zh-Hans">起火蔓延</span></button>
+        <button type="button" class="btn btn-solid" data-act="flood"><span class="t" lang="en">Water rises</span><span class="t" lang="ko">물이 차오른다</span><span class="t" lang="zh-Hans">水位上涨</span></button>
+        <button type="button" class="btn btn-solid" data-act="room"><span class="t" lang="en">A room never seen</span><span class="t" lang="ko">처음 보는 방</span><span class="t" lang="zh-Hans">没见过的房间</span></button>
+        <button type="button" class="btn" data-act="toggle"><span class="when-on"><span class="t" lang="en">Pause</span><span class="t" lang="ko">일시정지</span><span class="t" lang="zh-Hans">暂停</span></span><span class="when-off"><span class="t" lang="en">Play</span><span class="t" lang="ko">재생</span><span class="t" lang="zh-Hans">播放</span></span></button>
+        <button type="button" class="btn" data-act="reset"><span class="t" lang="en">Reset</span><span class="t" lang="ko">처음으로</span><span class="t" lang="zh-Hans">重置</span></button>
+      </div>
+
+      <div class="stage-grid stage-musix">
+        <div class="panel">
+          <h2><span class="t" lang="en">Environment</span><span class="t" lang="ko">환경</span><span class="t" lang="zh-Hans">环境</span></h2>
+          <div class="world" aria-hidden="true"></div>
+          <p class="panel-sub world-state" aria-live="polite">
+            <span data-state="calm"><span class="t" lang="en">Routine work in a familiar room.</span><span class="t" lang="ko">익숙한 방에서 늘 하던 일을 하는 중입니다.</span><span class="t" lang="zh-Hans">在熟悉的房间里做日常的事。</span></span>
+            <span data-state="fire"><span class="t" lang="en">Fire is spreading across the room.</span><span class="t" lang="ko">불이 방 안으로 번지고 있습니다.</span><span class="t" lang="zh-Hans">火正在房间里蔓延。</span></span>
+            <span data-state="flood"><span class="t" lang="en">Water is rising from the floor.</span><span class="t" lang="ko">바닥에서 물이 차오르고 있습니다.</span><span class="t" lang="zh-Hans">水正从地面往上涨。</span></span>
+            <span data-state="room"><span class="t" lang="en">The agent has walked into a room it has never seen.</span><span class="t" lang="ko">처음 보는 방에 들어왔습니다.</span><span class="t" lang="zh-Hans">智能体走进了一个没见过的房间。</span></span>
+          </p>
+        </div>
+
+        <div class="panel">
+          <h2><span class="t" lang="en">Experiential distance: how unfamiliar is this?</span><span class="t" lang="ko">경험 거리: 지금이 얼마나 낯선가</span><span class="t" lang="zh-Hans">经验距离：现在有多陌生</span></h2>
+          <canvas class="chart" width="640" height="220" role="img" aria-label="Experiential distance over time"></canvas>
+          <p class="panel-sub"><span class="t" lang="en">Now</span><span class="t" lang="ko">지금</span><span class="t" lang="zh-Hans">当前</span>: <b data-out="delta">0.00</b></p>
+        </div>
+
+        <div class="panel">
+          <h2><span class="t" lang="en">Weight on each scale</span><span class="t" lang="ko">스케일별 비중</span><span class="t" lang="zh-Hans">各尺度的权重</span></h2>
+          <ul class="grps">
+            <li class="grp grp-1">
+              <p class="grp-name"><span class="t" lang="en">Low scale</span><span class="t" lang="ko">낮은 스케일</span><span class="t" lang="zh-Hans">低尺度</span><span><span class="t" lang="en">physical dynamics</span><span class="t" lang="ko">물리적인 움직임</span><span class="t" lang="zh-Hans">物理动态</span></span></p>
+              <p class="meter"><span class="meter-track"><span class="meter-fill" data-out="w1"></span></span><span class="meter-val" data-out="w1t">0%</span></p>
+              <p class="mem"><span class="mem-label"><span class="t" lang="en">memory</span><span class="t" lang="ko">기억</span><span class="t" lang="zh-Hans">记忆</span></span><span class="meter-track"><span class="meter-fill" data-out="k1"></span></span></p>
+            </li>
+            <li class="grp grp-2">
+              <p class="grp-name"><span class="t" lang="en">Mid scale</span><span class="t" lang="ko">중간 스케일</span><span class="t" lang="zh-Hans">中尺度</span><span><span class="t" lang="en">map of the space</span><span class="t" lang="ko">공간 지도</span><span class="t" lang="zh-Hans">空间地图</span></span></p>
+              <p class="meter"><span class="meter-track"><span class="meter-fill" data-out="w2"></span></span><span class="meter-val" data-out="w2t">0%</span></p>
+              <p class="mem"><span class="mem-label"><span class="t" lang="en">memory</span><span class="t" lang="ko">기억</span><span class="t" lang="zh-Hans">记忆</span></span><span class="meter-track"><span class="meter-fill" data-out="k2"></span></span></p>
+            </li>
+            <li class="grp grp-3">
+              <p class="grp-name"><span class="t" lang="en">High scale</span><span class="t" lang="ko">높은 스케일</span><span class="t" lang="zh-Hans">高尺度</span><span><span class="t" lang="en">relations and abstract reasoning</span><span class="t" lang="ko">관계와 추상적 추론</span><span class="t" lang="zh-Hans">关系与抽象推理</span></span></p>
+              <p class="meter"><span class="meter-track"><span class="meter-fill" data-out="w3"></span></span><span class="meter-val" data-out="w3t">0%</span></p>
+              <p class="mem"><span class="mem-label"><span class="t" lang="en">memory</span><span class="t" lang="ko">기억</span><span class="t" lang="zh-Hans">记忆</span></span><span class="meter-track"><span class="meter-fill" data-out="k3"></span></span></p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h"><span class="t" lang="en">What is happening</span><span class="t" lang="ko">무슨 일이 일어나고 있나</span><span class="t" lang="zh-Hans">这里发生了什么</span></h2>
+      <ol class="steps">
+        <li>
+          <h3><span class="t" lang="en">How unfamiliar is this</span><span class="t" lang="ko">얼마나 낯선가</span><span class="t" lang="zh-Hans">有多陌生</span></h3>
+          <p class="t" lang="en">The agent keeps a running picture of its recent observations, counting older ones less, and measures how far the current observation falls from it.</p>
+<p class="t" lang="ko">최근 관측들의 분포를 기억해 두고(오래된 것일수록 덜 반영합니다), 지금 관측이 거기서 얼마나 벗어났는지 잽니다.</p>
+<p class="t" lang="zh-Hans">智能体记着最近观测的分布（越旧的占比越小），再量一量当前观测偏离了多远。</p>
+        </li>
+        <li>
+          <h3><span class="t" lang="en">Choose the scale</span><span class="t" lang="ko">스케일 고르기</span><span class="t" lang="zh-Hans">选择尺度</span></h3>
+          <p class="t" lang="en">A meta-router reads that distance and decides where to put the weight. Familiar means low scale. Unfamiliar means high scale.</p>
+<p class="t" lang="ko">메타 라우터가 이 거리를 보고 어느 스케일에 비중을 둘지 정합니다. 익숙하면 낮은 스케일, 낯설면 높은 스케일입니다.</p>
+<p class="t" lang="zh-Hans">元路由器根据这个距离决定权重放在哪个尺度上。熟悉就用低尺度，陌生就用高尺度。</p>
+        </li>
+        <li>
+          <h3><span class="t" lang="en">Update each memory at its own speed</span><span class="t" lang="ko">스케일마다 다른 속도로 기억 갱신</span><span class="t" lang="zh-Hans">各尺度以不同速度更新记忆</span></h3>
+          <p class="t" lang="en">What the agent learns from its prediction errors is shared out among the per-scale memories. Low-scale memory changes fast and forgets fast. High-scale memory builds slowly and lasts. Neighbouring scales pass information to each other as needed.</p>
+<p class="t" lang="ko">예측이 빗나간 만큼 새로 배운 것을 스케일별 기억에 나눠 담습니다. 낮은 스케일의 기억은 빨리 바뀌고 빨리 잊힙니다. 높은 스케일의 기억은 천천히 쌓이고 오래 남습니다. 이웃한 스케일끼리는 필요한 만큼 정보를 주고받습니다.</p>
+<p class="t" lang="zh-Hans">预测出错的部分就是新学到的东西，会被分到各个尺度的记忆里。低尺度的记忆变得快、忘得也快；高尺度的记忆积累得慢，但留得久。相邻的尺度之间会按需要互相传递信息。</p>
+        </li>
+      </ol>
+      <p class="demo-note t" lang="en">The weights at the familiar and unfamiliar ends come from Figure 5 of the paper, and this demo interpolates between them. The environment and the distance are a toy model. In the paper the scale is a continuous space, shown here as three groups.</p>
+<p class="demo-note t" lang="ko">익숙할 때와 낯설 때의 비중은 논문 Figure 5에서 가져왔고, 그 사이는 이 데모에서 보간했습니다. 환경과 거리 계산은 단순화한 모형입니다. 논문에서 스케일은 연속 공간이지만 여기서는 세 그룹으로 보여 줍니다.</p>
+<p class="demo-note t" lang="zh-Hans">熟悉和陌生两端的权重取自论文的 Figure 5，中间部分是这个演示自己插值的。环境和距离的计算都是简化模型。论文里尺度是连续空间，这里只用三组来表示。</p>
+    </section>
+
+    <nav class="pager" aria-label="Other demos">
+      <a href="tmow.html"><span><span class="t" lang="en">Previous</span><span class="t" lang="ko">이전</span><span class="t" lang="zh-Hans">上一个</span></span>TMoW</a>
+      <a href="wormi.html"><span><span class="t" lang="en">Next</span><span class="t" lang="ko">다음</span><span class="t" lang="zh-Hans">下一个</span></span>WorMI</a>
+    </nav>
+  </main>
+
+  <footer class="footer wrap">
+    <p><a href="../"><span class="t" lang="en">Back to the home page</span><span class="t" lang="ko">홈으로 돌아가기</span><span class="t" lang="zh-Hans">回到首页</span></a></p>
+  </footer>
+</body>
+</html>

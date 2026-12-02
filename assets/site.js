@@ -36,7 +36,8 @@
   function applyLang(lang) {
     root.setAttribute('data-lang', lang);
     root.setAttribute('lang', LANGS[lang]);
-    document.title = TITLES[lang];
+    // Demo pages keep their own titles.
+    if (location.pathname.indexOf('/demo/') === -1) document.title = TITLES[lang];
     var buttons = document.querySelectorAll('.langs button');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute('aria-pressed', String(buttons[i].value === lang));

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorMI demo | Jinwoo Jang</title>
+  <meta name="description" content="Interactive demo of WorMI: retrieving world models by scene prototypes and implanting them into a frozen reasoning LLM.">
+  <meta name="author" content="Jinwoo Jang">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://doldam0.github.io/demo/wormi.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/site.js"></script>
+  <script src="../assets/demo.js" defer></script>
+</head>
+<body class="demo-page">
+  <a class="skip" href="#main"><span class="t" lang="en">Skip to content</span><span class="t" lang="ko">본문으로 건너뛰기</span><span class="t" lang="zh-Hans">跳到正文</span></a>
+
+  <header class="nav" id="nav">
+    <div class="nav-bar">
+      <a class="brand" href="../">Jinwoo Jang</a>
+
+      <nav class="menu" id="menu" aria-label="Demos">
+        <a href="../"><span class="t" lang="en">Home</span><span class="t" lang="ko">홈</span><span class="t" lang="zh-Hans">首页</span></a>
+        <a href="wormi.html" aria-current="true">WorMI</a>
+        <a href="tmow.html">TMoW</a>
+        <a href="musix.html">MuSix</a>
+      </nav>
+
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" value="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" value="ko" lang="ko" aria-pressed="false" aria-label="한국어">한</button>
+        <button type="button" value="zh" lang="zh-Hans" aria-pressed="false" aria-label="中文">中</button>
+      </div>
+
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="t" lang="en">Menu</span><span class="t" lang="ko">메뉴</span><span class="t" lang="zh-Hans">菜单</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap demo-main">
+    <header class="demo-head">
+      <p class="demo-venue">ICML 2025 <span class="demo-links"><a href="https://arxiv.org/abs/2509.03956">arXiv</a><a href="https://github.com/mjyoo2/WorMI">Code</a><a href="https://youtu.be/4s5efZkm3EI">Video</a></span></p>
+      <h1>WorMI</h1>
+      <p class="demo-sub"><span class="t" lang="en">Pick only the world models you need, and plug them in</span><span class="t" lang="ko">필요한 월드 모델만 골라서 끼워 넣기</span><span class="t" lang="zh-Hans">只挑需要的世界模型接上去</span></p>
+      <p class="demo-intro t" lang="en">The agent has several world models, each trained in a different kind of room. When it walks into a home it has never seen, it picks the few world models closest to what it sees now and attaches them to the reasoning LLM. Neither the LLM nor the world models are retrained.</p>
+<p class="demo-intro t" lang="ko">에이전트는 공간마다 따로 학습한 월드 모델을 여러 개 갖고 있습니다. 처음 보는 집에 들어가면, 지금 보이는 장면과 가장 가까운 월드 모델 몇 개만 골라 추론 LLM에 붙입니다. LLM도 월드 모델도 다시 학습하지 않습니다.</p>
+<p class="demo-intro t" lang="zh-Hans">智能体手里有好几个世界模型，各自在不同的房间里训练过。走进一个没见过的家，它只挑出和眼前场景最接近的几个，接到推理 LLM 上。LLM 和世界模型都不用重新训练。</p>
+    </header>
+
+    <section class="stage" data-demo="wormi" aria-label="Interactive demo">
+      <p class="hint"><span class="t" lang="en">Turn objects on and off, or try a preset. The chosen world models and the attention change right away.</span><span class="t" lang="ko">물건을 켜고 꺼 보거나 예시 장면을 눌러 보세요. 선택되는 월드 모델과 주의 비율이 바로 바뀝니다.</span><span class="t" lang="zh-Hans">点一点物体，或者直接选一个示例场景。被选中的世界模型和注意力分配会立刻变化。</span></p>
+      <div class="stage-grid stage-3">
+        <div class="panel">
+          <h2><span class="t" lang="en">1. What the agent sees</span><span class="t" lang="ko">1. 지금 보이는 장면</span><span class="t" lang="zh-Hans">1. 眼前的场景</span></h2>
+          <p class="presets">
+            <button type="button" class="pill" data-preset="fridge microwave stove sink mug cabinet"><span class="t" lang="en">Kitchen</span><span class="t" lang="ko">부엌</span><span class="t" lang="zh-Hans">厨房</span></button>
+            <button type="button" class="pill" data-preset="sofa tv coffeetable remote lamp"><span class="t" lang="en">Living room</span><span class="t" lang="ko">거실</span><span class="t" lang="zh-Hans">客厅</span></button>
+            <button type="button" class="pill" data-preset="fridge microwave bed pillow desk laptop lamp"><span class="t" lang="en">Studio flat (never seen)</span><span class="t" lang="ko">원룸 (처음 보는 집)</span><span class="t" lang="zh-Hans">单间公寓（没见过）</span></button>
+            <button type="button" class="pill" data-preset="mug table chair sofa plate laptop"><span class="t" lang="en">Café (never seen)</span><span class="t" lang="ko">카페 (처음 보는 곳)</span><span class="t" lang="zh-Hans">咖啡馆（没见过）</span></button>
+          </p>
+          <div class="chips" role="group" aria-label="Objects in the scene">
+          <button type="button" class="chip" data-obj="fridge" aria-pressed="false"><span class="t" lang="en">fridge</span><span class="t" lang="ko">냉장고</span><span class="t" lang="zh-Hans">冰箱</span></button>
+          <button type="button" class="chip" data-obj="microwave" aria-pressed="false"><span class="t" lang="en">microwave</span><span class="t" lang="ko">전자레인지</span><span class="t" lang="zh-Hans">微波炉</span></button>
+          <button type="button" class="chip" data-obj="stove" aria-pressed="false"><span class="t" lang="en">stove</span><span class="t" lang="ko">가스레인지</span><span class="t" lang="zh-Hans">灶台</span></button>
+          <button type="button" class="chip" data-obj="sink" aria-pressed="false"><span class="t" lang="en">sink</span><span class="t" lang="ko">싱크대</span><span class="t" lang="zh-Hans">水槽</span></button>
+          <button type="button" class="chip" data-obj="mug" aria-pressed="false"><span class="t" lang="en">mug</span><span class="t" lang="ko">머그컵</span><span class="t" lang="zh-Hans">马克杯</span></button>
+          <button type="button" class="chip" data-obj="cabinet" aria-pressed="false"><span class="t" lang="en">cabinet</span><span class="t" lang="ko">찬장</span><span class="t" lang="zh-Hans">橱柜</span></button>
+          <button type="button" class="chip" data-obj="sofa" aria-pressed="false"><span class="t" lang="en">sofa</span><span class="t" lang="ko">소파</span><span class="t" lang="zh-Hans">沙发</span></button>
+          <button type="button" class="chip" data-obj="tv" aria-pressed="false"><span class="t" lang="en">TV</span><span class="t" lang="ko">TV</span><span class="t" lang="zh-Hans">电视</span></button>
+          <button type="button" class="chip" data-obj="coffeetable" aria-pressed="false"><span class="t" lang="en">coffee table</span><span class="t" lang="ko">커피 테이블</span><span class="t" lang="zh-Hans">茶几</span></button>
+          <button type="button" class="chip" data-obj="remote" aria-pressed="false"><span class="t" lang="en">remote</span><span class="t" lang="ko">리모컨</span><span class="t" lang="zh-Hans">遥控器</span></button>
+          <button type="button" class="chip" data-obj="bookshelf" aria-pressed="false"><span class="t" lang="en">bookshelf</span><span class="t" lang="ko">책장</span><span class="t" lang="zh-Hans">书架</span></button>
+          <button type="button" class="chip" data-obj="lamp" aria-pressed="false"><span class="t" lang="en">lamp</span><span class="t" lang="ko">스탠드</span><span class="t" lang="zh-Hans">台灯</span></button>
+          <button type="button" class="chip" data-obj="bed" aria-pressed="false"><span class="t" lang="en">bed</span><span class="t" lang="ko">침대</span><span class="t" lang="zh-Hans">床</span></button>
+          <button type="button" class="chip" data-obj="pillow" aria-pressed="false"><span class="t" lang="en">pillow</span><span class="t" lang="ko">베개</span><span class="t" lang="zh-Hans">枕头</span></button>
+          <button type="button" class="chip" data-obj="closet" aria-pressed="false"><span class="t" lang="en">closet</span><span class="t" lang="ko">옷장</span><span class="t" lang="zh-Hans">衣柜</span></button>
+          <button type="button" class="chip" data-obj="towel" aria-pressed="false"><span class="t" lang="en">towel</span><span class="t" lang="ko">수건</span><span class="t" lang="zh-Hans">毛巾</span></button>
+          <button type="button" class="chip" data-obj="bathtub" aria-pressed="false"><span class="t" lang="en">bathtub</span><span class="t" lang="ko">욕조</span><span class="t" lang="zh-Hans">浴缸</span></button>
+          <button type="button" class="chip" data-obj="mirror" aria-pressed="false"><span class="t" lang="en">mirror</span><span class="t" lang="ko">거울</span><span class="t" lang="zh-Hans">镜子</span></button>
+          <button type="button" class="chip" data-obj="desk" aria-pressed="false"><span class="t" lang="en">desk</span><span class="t" lang="ko">책상</span><span class="t" lang="zh-Hans">书桌</span></button>
+          <button type="button" class="chip" data-obj="laptop" aria-pressed="false"><span class="t" lang="en">laptop</span><span class="t" lang="ko">노트북</span><span class="t" lang="zh-Hans">笔记本电脑</span></button>
+          <button type="button" class="chip" data-obj="chair" aria-pressed="false"><span class="t" lang="en">chair</span><span class="t" lang="ko">의자</span><span class="t" lang="zh-Hans">椅子</span></button>
+          <button type="button" class="chip" data-obj="printer" aria-pressed="false"><span class="t" lang="en">printer</span><span class="t" lang="ko">프린터</span><span class="t" lang="zh-Hans">打印机</span></button>
+          <button type="button" class="chip" data-obj="table" aria-pressed="false"><span class="t" lang="en">dining table</span><span class="t" lang="ko">식탁</span><span class="t" lang="zh-Hans">餐桌</span></button>
+          <button type="button" class="chip" data-obj="plate" aria-pressed="false"><span class="t" lang="en">plate</span><span class="t" lang="ko">접시</span><span class="t" lang="zh-Hans">盘子</span></button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="t" lang="en">2. Six world models, closest three chosen</span><span class="t" lang="ko">2. 월드 모델 6개 중 가까운 3개</span><span class="t" lang="zh-Hans">2. 六个世界模型，选最近的三个</span></h2>
+          <ul class="wms">
+          <li class="wm" data-wm="kitchen" data-objs="fridge microwave stove sink mug cabinet">
+            <p class="wm-name"><span class="t" lang="en">Kitchen</span><span class="t" lang="ko">부엌</span><span class="t" lang="zh-Hans">厨房</span></p>
+            <p class="wm-objs"><span class="t" lang="en">fridge, microwave, stove, sink, mug, cabinet</span><span class="t" lang="ko">냉장고, 전자레인지, 가스레인지, 싱크대, 머그컵, 찬장</span><span class="t" lang="zh-Hans">冰箱、微波炉、灶台、水槽、马克杯、橱柜</span></p>
+            <p class="meter"><span class="meter-track"><span class="meter-fill"></span></span><span class="meter-val">0.00</span></p>
+            <p class="wm-state"><span class="on"><span class="t" lang="en">implanted</span><span class="t" lang="ko">이식됨</span><span class="t" lang="zh-Hans">已接入</span></span><span class="off"><span class="t" lang="en">standing by</span><span class="t" lang="ko">대기</span><span class="t" lang="zh-Hans">待命</span></span></p>
+          </li>
+          <li class="wm" data-wm="living" data-objs="sofa tv coffeetable remote bookshelf lamp">
+            <p class="wm-name"><span class="t" lang="en">Living room</span><span class="t" lang="ko">거실</span><span class="t" lang="zh-Hans">客厅</span></p>
+            <p class="wm-objs"><span class="t" lang="en">sofa, TV, coffee table, remote, bookshelf, lamp</span><span class="t" lang="ko">소파, TV, 커피 테이블, 리모컨, 책장, 스탠드</span><span class="t" lang="zh-Hans">沙发、电视、茶几、遥控器、书架、台灯</span></p>
+            <p class="meter"><span class="meter-track"><span class="meter-fill"></span></span><span class="meter-val">0.00</span></p>
+            <p class="wm-state"><span class="on"><span class="t" lang="en">implanted</span><span class="t" lang="ko">이식됨</span><span class="t" lang="zh-Hans">已接入</span></span><span class="off"><span class="t" lang="en">standing by</span><span class="t" lang="ko">대기</span><span class="t" lang="zh-Hans">待命</span></span></p>
+          </li>
+          <li class="wm" data-wm="bedroom" data-objs="bed pillow closet lamp mirror">
+            <p class="wm-name"><span class="t" lang="en">Bedroom</span><span class="t" lang="ko">침실</span><span class="t" lang="zh-Hans">卧室</span></p>
+            <p class="wm-objs"><span class="t" lang="en">bed, pillow, closet, lamp, mirror</span><span class="t" lang="ko">침대, 베개, 옷장, 스탠드, 거울</span><span class="t" lang="zh-Hans">床、枕头、衣柜、台灯、镜子</span></p>
+            <p class="meter"><span class="meter-track"><span class="meter-fill"></span></span><span class="meter-val">0.00</span></p>
+            <p class="wm-state"><span class="on"><span class="t" lang="en">implanted</span><span class="t" lang="ko">이식됨</span><span class="t" lang="zh-Hans">已接入</span></span><span class="off"><span class="t" lang="en">standing by</span><span class="t" lang="ko">대기</span><span class="t" lang="zh-Hans">待命</span></span></p>
+          </li>
+          <li class="wm" data-wm="bathroom" data-objs="sink towel bathtub mirror">
+            <p class="wm-name"><span class="t" lang="en">Bathroom</span><span class="t" lang="ko">욕실</span><span class="t" lang="zh-Hans">浴室</span></p>
+            <p class="wm-objs"><span class="t" lang="en">sink, towel, bathtub, mirror</span><span class="t" lang="ko">싱크대, 수건, 욕조, 거울</span><span class="t" lang="zh-Hans">水槽、毛巾、浴缸、镜子</span></p>
+            <p class="meter"><span class="meter-track"><span class="meter-fill"></span></span><span class="meter-val">0.00</span></p>
+            <p class="wm-state"><span class="on"><span class="t" lang="en">implanted</span><span class="t" lang="ko">이식됨</span><span class="t" lang="zh-Hans">已接入</span></span><span class="off"><span class="t" lang="en">standing by</span><span class="t" lang="ko">대기</span><span class="t" lang="zh-Hans">待命</span></span></p>
+          </li>
+          <li class="wm" data-wm="office" data-objs="desk laptop chair printer bookshelf">
+            <p class="wm-name"><span class="t" lang="en">Office</span><span class="t" lang="ko">서재</span><span class="t" lang="zh-Hans">书房</span></p>
+            <p class="wm-objs"><span class="t" lang="en">desk, laptop, chair, printer, bookshelf</span><span class="t" lang="ko">책상, 노트북, 의자, 프린터, 책장</span><span class="t" lang="zh-Hans">书桌、笔记本电脑、椅子、打印机、书架</span></p>
+            <p class="meter"><span class="meter-track"><span class="meter-fill"></span></span><span class="meter-val">0.00</span></p>
+            <p class="wm-state"><span class="on"><span class="t" lang="en">implanted</span><span class="t" lang="ko">이식됨</span><span class="t" lang="zh-Hans">已接入</span></span><span class="off"><span class="t" lang="en">standing by</span><span class="t" lang="ko">대기</span><span class="t" lang="zh-Hans">待命</span></span></p>
+          </li>
+          <li class="wm" data-wm="dining" data-objs="table chair plate mug cabinet">
+            <p class="wm-name"><span class="t" lang="en">Dining room</span><span class="t" lang="ko">식당</span><span class="t" lang="zh-Hans">餐厅</span></p>
+            <p class="wm-objs"><span class="t" lang="en">dining table, chair, plate, mug, cabinet</span><span class="t" lang="ko">식탁, 의자, 접시, 머그컵, 찬장</span><span class="t" lang="zh-Hans">餐桌、椅子、盘子、马克杯、橱柜</span></p>
+            <p class="meter"><span class="meter-track"><span class="meter-fill"></span></span><span class="meter-val">0.00</span></p>
+            <p class="wm-state"><span class="on"><span class="t" lang="en">implanted</span><span class="t" lang="ko">이식됨</span><span class="t" lang="zh-Hans">已接入</span></span><span class="off"><span class="t" lang="en">standing by</span><span class="t" lang="ko">대기</span><span class="t" lang="zh-Hans">待命</span></span></p>
+          </li>
+          </ul>
+        </div>
+
+        <div class="panel panel-llm">
+          <h2><span class="t" lang="en">3. Reasoning LLM (frozen)</span><span class="t" lang="ko">3. 추론 LLM (고정)</span><span class="t" lang="zh-Hans">3. 推理 LLM（冻结）</span></h2>
+          <p class="panel-sub"><span class="t" lang="en">How much it attends to each implanted world model</span><span class="t" lang="ko">이식된 월드 모델 각각에 주는 주의</span><span class="t" lang="zh-Hans">它对每个接入的世界模型分配多少注意力</span></p>
+          <ul class="attn" aria-live="polite"></ul>
+          <p class="empty"><span class="t" lang="en">Add some objects to the scene.</span><span class="t" lang="ko">장면에 물건을 넣어 보세요.</span><span class="t" lang="zh-Hans">先往场景里放些东西。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h"><span class="t" lang="en">What is happening</span><span class="t" lang="ko">무슨 일이 일어나고 있나</span><span class="t" lang="zh-Hans">这里发生了什么</span></h2>
+      <ol class="steps">
+        <li>
+          <h3><span class="t" lang="en">Summarise the scene object by object</span><span class="t" lang="ko">물체 단위로 장면을 요약</span><span class="t" lang="zh-Hans">按物体概括场景</span></h3>
+          <p class="t" lang="en">Each object in the scene is detected and embedded, and a small set of representative points (a prototype) is kept.</p>
+<p class="t" lang="ko">장면에서 물체를 하나씩 찾아 임베딩하고, 그중 대표점 몇 개(프로토타입)만 남깁니다.</p>
+<p class="t" lang="zh-Hans">把场景里的物体逐个检测出来做嵌入，只留下少量代表点（原型）。</p>
+        </li>
+        <li>
+          <h3><span class="t" lang="en">Pick the closest world models</span><span class="t" lang="ko">가까운 월드 모델 고르기</span><span class="t" lang="zh-Hans">挑出最近的世界模型</span></h3>
+          <p class="t" lang="en">That prototype is compared with the prototype of the data each world model was trained on, and only the closest ones stay. This demo keeps three out of six.</p>
+<p class="t" lang="ko">이 프로토타입을 각 월드 모델이 학습한 데이터의 프로토타입과 비교해 가장 가까운 것만 남깁니다. 이 데모에서는 6개 중 3개를 고릅니다.</p>
+<p class="t" lang="zh-Hans">拿这个原型去和每个世界模型训练数据的原型比较，只留下最近的几个。这个演示里是六选三。</p>
+        </li>
+        <li>
+          <h3><span class="t" lang="en">Implant them into the LLM</span><span class="t" lang="ko">LLM에 이식</span><span class="t" lang="zh-Hans">接入 LLM</span></h3>
+          <p class="t" lang="en">The chosen world models are first merged with each other (world-level attention), and the result is aligned with the frozen reasoning LLM (reasoning-level attention). Only this connecting module is trained.</p>
+<p class="t" lang="ko">고른 월드 모델들의 중간 표현을 먼저 서로 합치고(월드 수준 어텐션), 그 결과를 고정된 추론 LLM의 표현에 맞춰 넣습니다(추론 수준 어텐션). 학습하는 것은 이 연결 모듈뿐입니다.</p>
+<p class="t" lang="zh-Hans">先把选中的世界模型的中间表示互相融合（世界级注意力），再把结果对齐到冻结的推理 LLM 上（推理级注意力）。需要训练的只有这个连接模块。</p>
+        </li>
+      </ol>
+      <p class="demo-note t" lang="en">This demo is a simplification. The real method measures distances between embeddings and computes attention inside the network layers. Here, overlap between object names stands in for both.</p>
+<p class="demo-note t" lang="ko">원리를 보여 주려고 단순화한 데모입니다. 실제로는 임베딩 사이의 거리를 재고 어텐션도 네트워크 층 안에서 계산합니다. 여기서는 물건 이름이 얼마나 겹치는지로 대신했습니다.</p>
+<p class="demo-note t" lang="zh-Hans">这是为了讲清原理而做的简化。真实方法比较的是嵌入之间的距离，注意力也是在网络层内部算的。这里用物体名称的重合程度来代替。</p>
+    </section>
+
+    <nav class="pager" aria-label="Other demos">
+      <a href="musix.html"><span><span class="t" lang="en">Previous</span><span class="t" lang="ko">이전</span><span class="t" lang="zh-Hans">上一个</span></span>MuSix</a>
+      <a href="tmow.html"><span><span class="t" lang="en">Next</span><span class="t" lang="ko">다음</span><span class="t" lang="zh-Hans">下一个</span></span>TMoW</a>
+    </nav>
+  </main>
+
+  <footer class="footer wrap">
+    <p><a href="../"><span class="t" lang="en">Back to the home page</span><span class="t" lang="ko">홈으로 돌아가기</span><span class="t" lang="zh-Hans">回到首页</span></a></p>
+  </footer>
+</body>
+</html>
