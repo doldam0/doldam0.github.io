@@ -52,7 +52,7 @@
     <header class="demo-head">
       <p class="demo-venue">ECCV 2026 <span class="demo-links"><a href="https://doi.org/10.1007/978-3-032-37029-7_31">Paper</a><a href="https://arxiv.org/abs/2607.00457">arXiv</a></span></p>
       <h1>MuSix</h1>
-      <p class="demo-sub"><span class="t" lang="en">Change the scale of reasoning with how unfamiliar things are</span><span class="t" lang="ko">낯선 정도에 따라 생각의 스케일 바꾸기</span><span class="t" lang="zh-Hans">按陌生程度切换思考的尺度</span></p>
+      <p class="demo-sub"><span class="t" lang="en">Change the scale of reasoning with how unfamiliar things are</span><span class="t" lang="ko">낯선 정도에 따라 추론 스케일 바꾸기</span><span class="t" lang="zh-Hans">按陌生程度切换思考的尺度</span></p>
       <p class="demo-intro t" lang="en">In a familiar situation, low-scale world models that capture physical dynamics are enough. When fire spreads or the agent walks into a room it has never seen, the weight moves to more abstract, high-scale world models. How unfamiliar the moment is gets measured as the distance between recent experience and the current observation.</p>
 <p class="demo-intro t" lang="ko">익숙한 상황에서는 물리적인 움직임을 다루는 낮은 스케일의 월드 모델이면 충분합니다. 불이 번지거나 처음 보는 방에 들어서면, 더 추상적인 높은 스케일의 월드 모델로 비중을 옮깁니다. 얼마나 낯선지는 최근 경험과 지금 관측 사이의 거리로 잽니다.</p>
 <p class="demo-intro t" lang="zh-Hans">在熟悉的场合，处理物理动态的低尺度世界模型就够用了。一旦起火，或者走进没见过的房间，权重就转向更抽象的高尺度世界模型。有多陌生，用最近的经验和当前观测之间的距离来衡量。</p>
@@ -61,8 +61,8 @@
     <section class="stage" data-demo="musix" aria-label="Interactive demo">
       <p class="hint"><span class="t" lang="en">Press a button to change the environment and watch the distance, the weights, and the memories respond.</span><span class="t" lang="ko">버튼으로 환경을 바꾸고, 거리와 비중과 기억이 어떻게 따라 움직이는지 보세요.</span><span class="t" lang="zh-Hans">按按钮改变环境，看距离、权重和记忆怎么跟着变化。</span></p>
       <div class="controls">
-        <button type="button" class="btn btn-solid" data-act="fire"><span class="t" lang="en">Fire spreads</span><span class="t" lang="ko">불이 번진다</span><span class="t" lang="zh-Hans">起火蔓延</span></button>
-        <button type="button" class="btn btn-solid" data-act="flood"><span class="t" lang="en">Water rises</span><span class="t" lang="ko">물이 차오른다</span><span class="t" lang="zh-Hans">水位上涨</span></button>
+        <button type="button" class="btn btn-solid" data-act="fire"><span class="t" lang="en">Fire spreads</span><span class="t" lang="ko">불 번짐</span><span class="t" lang="zh-Hans">起火蔓延</span></button>
+        <button type="button" class="btn btn-solid" data-act="flood"><span class="t" lang="en">Water rises</span><span class="t" lang="ko">침수</span><span class="t" lang="zh-Hans">水位上涨</span></button>
         <button type="button" class="btn btn-solid" data-act="room"><span class="t" lang="en">A room never seen</span><span class="t" lang="ko">처음 보는 방</span><span class="t" lang="zh-Hans">没见过的房间</span></button>
         <button type="button" class="btn" data-act="toggle"><span class="when-on"><span class="t" lang="en">Pause</span><span class="t" lang="ko">일시정지</span><span class="t" lang="zh-Hans">暂停</span></span><span class="when-off"><span class="t" lang="en">Play</span><span class="t" lang="ko">재생</span><span class="t" lang="zh-Hans">播放</span></span></button>
         <button type="button" class="btn" data-act="reset"><span class="t" lang="en">Reset</span><span class="t" lang="ko">처음으로</span><span class="t" lang="zh-Hans">重置</span></button>
@@ -81,7 +81,7 @@
         </div>
 
         <div class="panel">
-          <h2><span class="t" lang="en">Experiential distance: how unfamiliar is this?</span><span class="t" lang="ko">경험 거리: 지금이 얼마나 낯선가</span><span class="t" lang="zh-Hans">经验距离：现在有多陌生</span></h2>
+          <h2><span class="t" lang="en">Experiential distance: how unfamiliar is this?</span><span class="t" lang="ko">경험 거리 (지금 상황이 낯선 정도)</span><span class="t" lang="zh-Hans">经验距离：现在有多陌生</span></h2>
           <canvas class="chart" width="640" height="220" role="img" aria-label="Experiential distance over time"></canvas>
           <p class="panel-sub"><span class="t" lang="en">Now</span><span class="t" lang="ko">지금</span><span class="t" lang="zh-Hans">当前</span>: <b data-out="delta">0.00</b></p>
         </div>
@@ -110,10 +110,10 @@
     </section>
 
     <section class="how" aria-labelledby="how-h">
-      <h2 id="how-h"><span class="t" lang="en">What is happening</span><span class="t" lang="ko">무슨 일이 일어나고 있나</span><span class="t" lang="zh-Hans">这里发生了什么</span></h2>
+      <h2 id="how-h"><span class="t" lang="en">How it works</span><span class="t" lang="ko">동작 원리</span><span class="t" lang="zh-Hans">工作原理</span></h2>
       <ol class="steps">
         <li>
-          <h3><span class="t" lang="en">How unfamiliar is this</span><span class="t" lang="ko">얼마나 낯선가</span><span class="t" lang="zh-Hans">有多陌生</span></h3>
+          <h3><span class="t" lang="en">How unfamiliar is this</span><span class="t" lang="ko">낯선 정도 재기</span><span class="t" lang="zh-Hans">有多陌生</span></h3>
           <p class="t" lang="en">The agent keeps a running picture of its recent observations, counting older ones less, and measures how far the current observation falls from it.</p>
 <p class="t" lang="ko">최근 관측들의 분포를 기억해 두고(오래된 것일수록 덜 반영합니다), 지금 관측이 거기서 얼마나 벗어났는지 잽니다.</p>
 <p class="t" lang="zh-Hans">智能体记着最近观测的分布（越旧的占比越小），再量一量当前观测偏离了多远。</p>
