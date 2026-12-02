@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,8 @@
   <meta name="description" content="Jinwoo Jang (장진우) is a Ph.D. student at Sungkyunkwan University working on world models and test-time adaptation for LLM-based embodied agents.">
   <meta name="author" content="Jinwoo Jang">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbf9f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171514" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://doldam0.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Jinwoo Jang">
@@ -18,7 +18,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js"></script>
   <script type="application/ld+json">
@@ -46,256 +48,396 @@
     <span class="t" lang="zh-Hans">跳到正文</span>
   </a>
 
-  <div class="sheet">
-    <header class="head">
-      <div class="byline">
-        <h1 class="name">
-          <span class="t" lang="en">Jinwoo Jang <span class="name-alt" lang="ko">장진우</span></span>
-          <span class="t" lang="ko">장진우 <span class="name-alt" lang="en">Jinwoo Jang</span></span>
-          <span class="t" lang="zh-Hans">Jinwoo Jang <span class="name-alt" lang="ko">장진우</span></span>
-        </h1>
-        <p class="role">
-          <span class="t" lang="en">Ph.D. student, <a href="https://csiagentgroup.com">CSI-Agent Group</a>, Sungkyunkwan University</span>
-          <span class="t" lang="ko">성균관대학교 <a href="https://csiagentgroup.com">CSI-Agent Group</a> 박사과정</span>
-          <span class="t" lang="zh-Hans">成均馆大学 <a href="https://csiagentgroup.com">CSI-Agent Group</a> 博士研究生</span>
-        </p>
-      </div>
+  <header class="nav" id="nav">
+    <div class="nav-bar">
+      <a class="brand" href="#top">Jinwoo Jang</a>
+
+      <nav class="menu" id="menu" aria-label="Main">
+        <a href="#about"><span class="t" lang="en">About</span><span class="t" lang="ko">소개</span><span class="t" lang="zh-Hans">简介</span></a>
+        <a href="#research"><span class="t" lang="en">Research</span><span class="t" lang="ko">연구</span><span class="t" lang="zh-Hans">研究</span></a>
+        <a href="#publications"><span class="t" lang="en">Publications</span><span class="t" lang="ko">논문</span><span class="t" lang="zh-Hans">论文</span></a>
+        <a href="#projects"><span class="t" lang="en">Projects</span><span class="t" lang="ko">프로젝트</span><span class="t" lang="zh-Hans">项目</span></a>
+        <a href="#contact"><span class="t" lang="en">Contact</span><span class="t" lang="ko">연락처</span><span class="t" lang="zh-Hans">联系</span></a>
+      </nav>
 
       <div class="langs" role="group" aria-label="Language">
-        <button type="button" value="en" lang="en" aria-pressed="true">English</button>
-        <button type="button" value="ko" lang="ko" aria-pressed="false">한국어</button>
-        <button type="button" value="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+        <button type="button" value="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" value="ko" lang="ko" aria-pressed="false" aria-label="한국어">한</button>
+        <button type="button" value="zh" lang="zh-Hans" aria-pressed="false" aria-label="中文">中</button>
       </div>
-    </header>
 
-    <p class="thesis">
-      <span class="t" lang="en">I study embodied agents that keep working when the environment changes after training.</span>
-      <span class="t" lang="ko">학습이 끝난 뒤 환경이 바뀌어도 계속 제 역할을 하는 체화 에이전트를 연구합니다.</span>
-      <span class="t" lang="zh-Hans">我研究在训练结束后环境发生变化时，仍能继续完成任务的具身智能体。</span>
-    </p>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="t" lang="en">Menu</span>
+        <span class="t" lang="ko">메뉴</span>
+        <span class="t" lang="zh-Hans">菜单</span>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
 
-    <main id="main">
-      <section class="block" aria-labelledby="about">
-        <div class="row">
-          <div class="text">
-            <h2 id="about">
-              <span class="t" lang="en">About</span>
-              <span class="t" lang="ko">소개</span>
-              <span class="t" lang="zh-Hans">简介</span>
-            </h2>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="blobs" aria-hidden="true">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="blob blob-c"></span>
+      </div>
 
-            <div class="prose t" lang="en">
-              <p>I am a Ph.D. student in the <a href="https://csiagentgroup.com">CSI-Agent Group</a> at Sungkyunkwan University in Suwon, South Korea, advised by Prof. Honguk Woo. I lead the lab's World Model Team.</p>
-              <p>Most of my papers ask one question. An agent learns in one set of environments, and then the world changes. How does it keep up without being trained again? My answer so far is to treat world models as parts that an agent built on a large language model can pick, mix, and refine while it works.</p>
-              <p>I also work with colleagues on memory for embodied agents and on turning safety rules and regulations into executable code for compliance checking.</p>
-            </div>
+      <div class="wrap hero-inner">
+        <p class="hello rise" style="--d: 0ms">
+          <img src="images/jinwoo-jang.webp" width="640" height="640" alt="" fetchpriority="high" decoding="async">
+          <span class="t" lang="en">Jinwoo Jang, Ph.D. student at Sungkyunkwan University</span>
+          <span class="t" lang="ko">장진우, 성균관대학교 박사과정</span>
+          <span class="t" lang="zh-Hans">Jinwoo Jang，成均馆大学博士生</span>
+        </p>
 
-            <div class="prose t" lang="ko">
-              <p>성균관대학교(경기도 수원) <a href="https://csiagentgroup.com">CSI-Agent Group</a> 박사과정 학생이며, 우홍욱 교수님의 지도를 받고 있습니다. 연구실에서는 월드 모델 팀을 이끌고 있습니다.</p>
-              <p>제 논문 대부분은 한 가지 질문에서 출발합니다. 에이전트는 정해진 환경에서 학습하지만, 세상은 그 뒤에도 계속 바뀝니다. 다시 학습시키지 않고 어떻게 따라가게 할 수 있을까요? 지금까지의 제 답은 월드 모델을 부품처럼 다루는 것입니다. 대규모 언어 모델 기반 에이전트가 일하는 도중에 필요한 월드 모델을 고르고, 섞고, 다듬습니다.</p>
-              <p>동료들과 함께 체화 에이전트의 메모리, 그리고 안전 규칙과 규제를 실행 가능한 코드로 바꿔 준수 여부를 검사하는 연구도 하고 있습니다.</p>
-            </div>
+        <h1 class="headline">
+          <span class="t" lang="en"><span class="line"><span class="rise" style="--d: 80ms">Agents that keep going</span></span> <span class="line"><span class="rise" style="--d: 180ms">when the world changes.</span></span></span>
+          <span class="t" lang="ko"><span class="line"><span class="rise" style="--d: 80ms">환경이 바뀌어도</span></span> <span class="line"><span class="rise" style="--d: 180ms">멈추지 않는 에이전트.</span></span></span>
+          <span class="t" lang="zh-Hans"><span class="line"><span class="rise" style="--d: 80ms">环境变了，</span></span><span class="line"><span class="rise" style="--d: 180ms">智能体照样干活。</span></span></span>
+        </h1>
 
-            <div class="prose t" lang="zh-Hans">
-              <p>我是成均馆大学（韩国水原）<a href="https://csiagentgroup.com">CSI-Agent Group</a> 的博士研究生，导师是 Honguk Woo 教授。我目前担任实验室世界模型小组的组长。</p>
-              <p>我的大部分论文都在回答同一个问题：智能体在一组环境中完成训练，之后世界发生了变化，怎样才能不重新训练就跟上？我目前的答案是把世界模型当作零件，让基于大语言模型的智能体在工作过程中选择、混合并修正它们。</p>
-              <p>我也和同事一起研究具身智能体的记忆机制，以及把安全规则和法规转换为可执行代码来做合规检查。</p>
-            </div>
-          </div>
+        <p class="sub rise" style="--d: 300ms">
+          <span class="t" lang="en">I work on LLM-based embodied agents that adapt to places they have never seen. They pick and mix world models at test time, with no retraining.</span>
+          <span class="t" lang="ko">LLM 기반 임바디드 에이전트가 처음 보는 환경에서도 재학습 없이 적응하도록, 월드 모델을 골라 쓰고 섞어 쓰는 방법을 연구합니다.</span>
+          <span class="t" lang="zh-Hans">我做基于大模型的具身智能体：让它在测试时自己挑选、混合世界模型，不用重新训练也能适应没见过的环境。</span>
+        </p>
 
-          <aside class="note contact">
-            <img class="portrait" src="images/jinwoo-jang.webp" width="640" height="640" fetchpriority="high" decoding="async" alt="Portrait of Jinwoo Jang">
-            <ul class="links">
-              <li><a href="mailto:jinustar19@gmail.com">jinustar19@gmail.com</a></li>
-              <li><a href="https://scholar.google.com/citations?user=3rewAQIAAAAJ">Google Scholar</a></li>
-              <li><a href="https://github.com/doldam0">GitHub</a></li>
-              <li><a href="https://www.linkedin.com/in/doldam0/">LinkedIn</a></li>
-            </ul>
-          </aside>
+        <p class="cta rise" style="--d: 400ms">
+          <a class="btn btn-solid" href="#publications">
+            <span class="t" lang="en">See the papers</span>
+            <span class="t" lang="ko">논문 보기</span>
+            <span class="t" lang="zh-Hans">看论文</span>
+          </a>
+          <a class="btn" href="#contact">
+            <span class="t" lang="en">Get in touch</span>
+            <span class="t" lang="ko">연락하기</span>
+            <span class="t" lang="zh-Hans">联系我</span>
+          </a>
+        </p>
+
+        <figure class="mix rise" style="--d: 520ms">
+          <ul class="mix-bars" aria-hidden="true">
+            <li class="mix-a"><span class="mix-label">A</span><span class="mix-track"><span class="mix-fill"></span></span><span class="mix-pct">34%</span></li>
+            <li class="mix-b"><span class="mix-label">B</span><span class="mix-track"><span class="mix-fill"></span></span><span class="mix-pct">33%</span></li>
+            <li class="mix-c"><span class="mix-label">C</span><span class="mix-track"><span class="mix-fill"></span></span><span class="mix-pct">33%</span></li>
+          </ul>
+          <figcaption>
+            <span class="t" lang="en">Move the cursor to change the environment. The agent re-mixes world models A, B, and C each time.</span>
+            <span class="t" lang="ko">커서를 움직이면 환경이 바뀝니다. 그때마다 에이전트가 월드 모델 A, B, C의 조합을 다시 정합니다.</span>
+            <span class="t" lang="zh-Hans">动一动光标，环境就变了。智能体会随之重新调配 A、B、C 三个世界模型。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="marquee" role="group" aria-label="Venues">
+      <ul class="marquee-track"><li>NeurIPS 2024</li><li>ICML 2025</li><li>ICLR 2026</li><li>ECCV 2026</li><li>EMNLP 2026</li><li>CIKM 2026</li><li>NeurIPS 2026 Oral</li><li>AAAI 2027</li></ul>
+      <ul class="marquee-track" aria-hidden="true"><li>NeurIPS 2024</li><li>ICML 2025</li><li>ICLR 2026</li><li>ECCV 2026</li><li>EMNLP 2026</li><li>CIKM 2026</li><li>NeurIPS 2026 Oral</li><li>AAAI 2027</li></ul>
+    </div>
+
+    <section class="section wrap" id="about" aria-labelledby="about-h">
+      <h2 class="sr-only" id="about-h">
+        <span class="t" lang="en">About</span>
+        <span class="t" lang="ko">소개</span>
+        <span class="t" lang="zh-Hans">简介</span>
+      </h2>
+
+      <div class="about">
+        <div class="about-text">
+          <p class="lead fill t" lang="en">The place an agent trains in is never the place it ends up working. Rooms are laid out differently, unfamiliar objects show up, and the task changes. You cannot retrain the model every time. So I let the agent pick and mix the world models it already has to fit the situation.</p>
+          <p class="lead fill t" lang="ko">학습할 때 본 환경과 실제로 일하는 환경은 늘 다릅니다. 방 구조가 달라지고, 처음 보는 물건이 놓여 있고, 해야 할 일도 바뀝니다. 그때마다 모델을 다시 학습시킬 수는 없습니다. 그래서 에이전트가 이미 가진 월드 모델을 상황에 맞게 골라 쓰고 섞어 쓰게 합니다.</p>
+          <p class="lead fill t" lang="zh-Hans">训练时见过的环境，和真正干活的环境，从来都不一样。房间布局不同，多了没见过的东西，任务也换了。总不能每次都重新训练模型。所以我让智能体把手头已有的世界模型按情况挑着用、混着用。</p>
+
+          <p class="more reveal t" lang="en">I also work with colleagues on agent memory, and on turning safety rules into code so that compliance can be checked automatically.</p>
+          <p class="more reveal t" lang="ko">에이전트 메모리 연구, 그리고 안전 규정을 코드로 옮겨 자동으로 점검하는 연구도 동료들과 함께 하고 있습니다.</p>
+          <p class="more reveal t" lang="zh-Hans">另外也和同事一起做智能体记忆，以及把安全规范写成代码来自动检查的研究。</p>
         </div>
-      </section>
 
-      <section class="block" aria-labelledby="publications">
-        <h2 id="publications">
-          <span class="t" lang="en">Publications</span>
-          <span class="t" lang="ko">논문</span>
-          <span class="t" lang="zh-Hans">论文</span>
+        <dl class="facts reveal">
+          <div>
+            <dt><span class="t" lang="en">Lab</span><span class="t" lang="ko">연구실</span><span class="t" lang="zh-Hans">实验室</span></dt>
+            <dd><a href="https://csiagentgroup.com">CSI-Agent Group</a><br><span class="t" lang="en">Sungkyunkwan University</span><span class="t" lang="ko">성균관대학교</span><span class="t" lang="zh-Hans">成均馆大学</span></dd>
+          </div>
+          <div>
+            <dt><span class="t" lang="en">Advisor</span><span class="t" lang="ko">지도교수</span><span class="t" lang="zh-Hans">导师</span></dt>
+            <dd><span class="t" lang="en">Prof. Honguk Woo</span><span class="t" lang="ko">우홍욱 교수님</span><span class="t" lang="zh-Hans">Honguk Woo 教授</span></dd>
+          </div>
+          <div>
+            <dt><span class="t" lang="en">Role</span><span class="t" lang="ko">역할</span><span class="t" lang="zh-Hans">角色</span></dt>
+            <dd><span class="t" lang="en">World Model Team lead</span><span class="t" lang="ko">월드 모델 팀 리더</span><span class="t" lang="zh-Hans">世界模型小组组长</span></dd>
+          </div>
+          <div>
+            <dt><span class="t" lang="en">Based in</span><span class="t" lang="ko">위치</span><span class="t" lang="zh-Hans">所在地</span></dt>
+            <dd><span class="t" lang="en">Suwon, South Korea</span><span class="t" lang="ko">경기도 수원</span><span class="t" lang="zh-Hans">韩国水原</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section wrap" id="research" aria-labelledby="research-h">
+      <h2 class="reveal" id="research-h">
+        <span class="t" lang="en">One question, three papers</span>
+        <span class="t" lang="ko">하나의 질문, 세 편의 논문</span>
+        <span class="t" lang="zh-Hans">一个问题，三篇论文</span>
+      </h2>
+
+      <ol class="cards">
+          <li class="card reveal" style="--d: 0ms">
+            <p class="card-top"><span class="card-n">1</span><span class="card-venue">ICML 2025</span></p>
+            <h3 class="card-name">WorMI</h3>
+            <p class="card-head">
+              <span class="t" lang="en">Plug in the world models you need</span>
+              <span class="t" lang="ko">필요한 월드 모델을 그때그때 끼워 넣기</span>
+              <span class="t" lang="zh-Hans">需要哪个世界模型，就接上哪个</span>
+            </p>
+            <p class="card-desc">
+              <span class="t" lang="en">Several specialist world models are attached to an LLM policy at test time and composed. Nothing is retrained.</span>
+              <span class="t" lang="ko">전문 월드 모델 여러 개를 테스트 시점에 LLM 정책에 붙여 조합합니다. 재학습은 없습니다.</span>
+              <span class="t" lang="zh-Hans">测试时把几个专用世界模型接到 LLM 策略上组合起来用，不做任何重新训练。</span>
+            </p>
+            <p class="card-links">
+              <a href="https://arxiv.org/abs/2509.03956" aria-label="arXiv: WorMI">arXiv</a>
+              <a href="https://github.com/mjyoo2/WorMI" aria-label="Code: WorMI">Code</a>
+            </p>
+          </li>
+
+          <li class="card reveal" style="--d: 90ms">
+            <p class="card-top"><span class="card-n">2</span><span class="card-venue">ICLR 2026</span></p>
+            <h3 class="card-name">TMoW</h3>
+            <p class="card-head">
+              <span class="t" lang="en">Retrain the router on the spot</span>
+              <span class="t" lang="ko">라우터를 현장에서 다시 학습</span>
+              <span class="t" lang="zh-Hans">路由器当场重新学</span>
+            </p>
+            <p class="card-desc">
+              <span class="t" lang="en">The router decides how much of each world model to use, and it keeps training during the test. When the environment shifts, the mix shifts with it.</span>
+              <span class="t" lang="ko">어떤 월드 모델을 얼마나 쓸지 정하는 라우터를 테스트 중에 계속 학습시킵니다. 환경이 바뀌면 조합도 따라 바뀝니다.</span>
+              <span class="t" lang="zh-Hans">路由器决定每个世界模型用多少，而且在测试过程中继续训练。环境一变，配比也跟着变。</span>
+            </p>
+            <p class="card-links">
+              <a href="https://arxiv.org/abs/2601.22647" aria-label="arXiv: TMoW">arXiv</a>
+              <a href="https://github.com/doldam0/tmow" aria-label="Code: TMoW">Code</a>
+            </p>
+          </li>
+
+          <li class="card reveal" style="--d: 180ms">
+            <p class="card-top"><span class="card-n">3</span><span class="card-venue">ECCV 2026</span></p>
+            <h3 class="card-name">MuSix</h3>
+            <p class="card-head">
+              <span class="t" lang="en">Pick and update at several scales</span>
+              <span class="t" lang="ko">여러 스케일에서 고르고 갱신하기</span>
+              <span class="t" lang="zh-Hans">在多个尺度上挑选和更新</span>
+            </p>
+            <p class="card-desc">
+              <span class="t" lang="en">For environments that never stop changing, world models are selected and updated at more than one scale.</span>
+              <span class="t" lang="ko">환경이 계속 변하는 상황을 다룹니다. 월드 모델을 여러 스케일에서 고르고 갱신합니다.</span>
+              <span class="t" lang="zh-Hans">面对一直在变的环境，在不止一个尺度上挑选并更新世界模型。</span>
+            </p>
+            <p class="card-links">
+              <a href="https://arxiv.org/abs/2607.00457" aria-label="arXiv: MuSix">arXiv</a>
+            </p>
+          </li>
+      </ol>
+    </section>
+
+    <section class="section wrap" id="publications" aria-labelledby="publications-h">
+      <h2 class="reveal" id="publications-h">
+        <span class="t" lang="en">All publications</span>
+        <span class="t" lang="ko">논문 전체</span>
+        <span class="t" lang="zh-Hans">全部论文</span>
+      </h2>
+
+      <!-- Newest first. To add a paper, copy one <li class="pub reveal"> block. -->
+      <ol class="pubs" reversed>
+          <li class="pub reveal">
+            <p class="pub-venue"><span>AAAI</span> <span class="pub-year">2027</span>
+              <span class="tag">
+                <span class="t" lang="en">to appear</span>
+                <span class="t" lang="ko">게재 예정</span>
+                <span class="t" lang="zh-Hans">待发表</span>
+              </span>
+            </p>
+            <div class="pub-main" lang="en">
+              <h3>RCA-M: Memory-Driven Self-Play for Root Cause Analysis</h3>
+              <p class="pub-authors">Gyeongho Min, Junyong Lee, Gyuri Lee, <b class="me">Jinwoo Jang</b>, Honguk Woo</p>
+            </div>
+            <p class="pub-links">
+            </p>
+          </li>
+
+          <li class="pub reveal">
+            <p class="pub-venue"><span>NeurIPS</span> <span class="pub-year">2026</span>
+              <span class="tag">
+                <span class="t" lang="en">Oral</span>
+                <span class="t" lang="ko">Oral</span>
+                <span class="t" lang="zh-Hans">Oral</span>
+              </span>
+            </p>
+            <div class="pub-main" lang="en">
+              <h3>HeMeR: Heterogeneous Memory Reconciliation for Embodied Agents via Structured KV Reuse</h3>
+              <p class="pub-authors">Saehun Chun, Wonje Choi, <b class="me">Jinwoo Jang</b>, TaeYoon Kwack, Honguk Woo</p>
+            </div>
+            <p class="pub-links">
+              <a href="https://arxiv.org/abs/2611.16487" aria-label="arXiv: HeMeR">arXiv</a>
+              <a href="https://openreview.net/forum?id=xMqv6BYsZv" aria-label="OpenReview: HeMeR">OpenReview</a>
+            </p>
+          </li>
+
+          <li class="pub reveal">
+            <p class="pub-venue"><span>EMNLP</span> <span class="pub-year">2026</span>
+            </p>
+            <div class="pub-main" lang="en">
+              <h3>Visual Compliance via Executable Safety Rule Entailment</h3>
+              <p class="pub-authors">Jisoo Kim, TaeYoon Kwack, <b class="me">Jinwoo Jang</b>, Honguk Woo</p>
+            </div>
+            <p class="pub-links">
+              <a href="https://aclanthology.org/2026.emnlp-main.1061/" aria-label="Paper: Visual Compliance via Executable Safety Rule Entailment">Paper</a>
+              <a href="https://arxiv.org/abs/2609.18328" aria-label="arXiv: Visual Compliance via Executable Safety Rule Entailment">arXiv</a>
+            </p>
+          </li>
+
+          <li class="pub reveal">
+            <p class="pub-venue"><span>CIKM</span> <span class="pub-year">2026</span>
+            </p>
+            <div class="pub-main" lang="en">
+              <h3>Code-as-Auditor: Executable Compliance Reasoning via Regulation-to-Code</h3>
+              <p class="pub-authors">Jisoo Kim, TaeYoon Kwack, <b class="me">Jinwoo Jang</b>, Woo Kyung Kim, Honguk Woo</p>
+            </div>
+            <p class="pub-links">
+              <a href="https://arxiv.org/abs/2609.19199" aria-label="arXiv: Code-as-Auditor">arXiv</a>
+            </p>
+          </li>
+
+          <li class="pub reveal">
+            <p class="pub-venue"><span>ECCV</span> <span class="pub-year">2026</span>
+            </p>
+            <div class="pub-main" lang="en">
+              <h3>Multi-scale Mixture of World Models for Embodied Agents in Evolving Environments</h3>
+              <p class="pub-authors"><b class="me">Jinwoo Jang</b>, Daniel J. Rho, Sihyung Yoon, Hyunsuk Cho, Honguk Woo</p>
+            </div>
+            <p class="pub-links">
+              <a href="https://doi.org/10.1007/978-3-032-37029-7_31" aria-label="Paper: Multi-scale Mixture of World Models for Embodied Agents in Evolving Environments">Paper</a>
+              <a href="https://arxiv.org/abs/2607.00457" aria-label="arXiv: Multi-scale Mixture of World Models for Embodied Agents in Evolving Environments">arXiv</a>
+            </p>
+          </li>
+
+          <li class="pub reveal">
+            <p class="pub-venue"><span>ICLR</span> <span class="pub-year">2026</span>
+            </p>
+            <div class="pub-main" lang="en">
+              <h3><span class="nb">Test-Time</span> Mixture of World Models for Embodied Agents in Dynamic Environments</h3>
+              <p class="pub-authors"><b class="me">Jinwoo Jang</b>, Minjong Yoo, Sihyung Yoon, Honguk Woo</p>
+            </div>
+            <p class="pub-links">
+              <a href="https://arxiv.org/abs/2601.22647" aria-label="arXiv: Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments">arXiv</a>
+              <a href="https://github.com/doldam0/tmow" aria-label="Code: Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments">Code</a>
+              <a href="https://openreview.net/forum?id=LQD1MrnbxH" aria-label="OpenReview: Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments">OpenReview</a>
+            </p>
+          </li>
+
+          <li class="pub reveal">
+            <p class="pub-venue"><span>ICML</span> <span class="pub-year">2025</span>
+            </p>
+            <div class="pub-main" lang="en">
+              <h3>World Model Implanting for <span class="nb">Test-time</span> Adaptation of Embodied Agents</h3>
+              <p class="pub-authors">Minjong Yoo, <b class="me">Jinwoo Jang</b>, Sihyung Yoon, Honguk Woo</p>
+            </div>
+            <p class="pub-links">
+              <a href="https://proceedings.mlr.press/v267/yoo25a.html" aria-label="Paper: World Model Implanting for Test-time Adaptation of Embodied Agents">Paper</a>
+              <a href="https://arxiv.org/abs/2509.03956" aria-label="arXiv: World Model Implanting for Test-time Adaptation of Embodied Agents">arXiv</a>
+              <a href="https://github.com/mjyoo2/WorMI" aria-label="Code: World Model Implanting for Test-time Adaptation of Embodied Agents">Code</a>
+              <a href="https://youtu.be/4s5efZkm3EI" aria-label="Video: World Model Implanting for Test-time Adaptation of Embodied Agents">Video</a>
+            </p>
+          </li>
+
+          <li class="pub reveal">
+            <p class="pub-venue"><span>NeurIPS</span> <span class="pub-year">2024</span>
+            </p>
+            <div class="pub-main" lang="en">
+              <h3>Exploratory Retrieval-Augmented Planning for Continual Embodied Instruction Following</h3>
+              <p class="pub-authors">Minjong Yoo, <b class="me">Jinwoo Jang</b>, Wei-Jin Park, Honguk Woo</p>
+            </div>
+            <p class="pub-links">
+              <a href="https://arxiv.org/abs/2509.08222" aria-label="arXiv: Exploratory Retrieval-Augmented Planning for Continual Embodied Instruction Following">arXiv</a>
+              <a href="https://openreview.net/forum?id=LpXV29Ggl3" aria-label="OpenReview: Exploratory Retrieval-Augmented Planning for Continual Embodied Instruction Following">OpenReview</a>
+              <a href="https://youtu.be/L1o4YyWr3wM" aria-label="Video: Exploratory Retrieval-Augmented Planning for Continual Embodied Instruction Following">Video</a>
+            </p>
+          </li>
+      </ol>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-h">
+      <h2 class="reveal" id="projects-h">
+        <span class="t" lang="en">Built on the side</span>
+        <span class="t" lang="ko">연구 밖에서 만든 것들</span>
+        <span class="t" lang="zh-Hans">研究之外做的东西</span>
+      </h2>
+
+      <ul class="projects">
+        <li class="reveal">
+          <a class="project" href="https://github.com/doldam0/goformer">
+            <h3>goformer</h3>
+            <p>
+              <span class="t" lang="en">A Transformers library for Go.</span>
+              <span class="t" lang="ko">Go로 쓰는 Transformers 라이브러리.</span>
+              <span class="t" lang="zh-Hans">Go 语言版的 Transformers 库。</span>
+            </p>
+          </a>
+        </li>
+        <li class="reveal" style="--d: 90ms">
+          <a class="project" href="https://github.com/doldam0/edi-marp">
+            <h3>edi-marp</h3>
+            <p>
+              <span class="t" lang="en">A native macOS editor for Marp slides. Write markdown on the left and the slides show up on the right.</span>
+              <span class="t" lang="ko">Marp 슬라이드용 macOS 네이티브 에디터. 왼쪽에 마크다운을 쓰면 오른쪽에 슬라이드가 바로 보입니다.</span>
+              <span class="t" lang="zh-Hans">Marp 幻灯片的 macOS 原生编辑器。左边写 Markdown，右边马上出幻灯片。</span>
+            </p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 class="contact-h reveal" id="contact-h">
+          <span class="t" lang="en">If there is something we could work on together, write to me.</span>
+          <span class="t" lang="ko">같이 해볼 만한 일이 있다면 편하게 연락 주세요.</span>
+          <span class="t" lang="zh-Hans">有想一起做的事，随时找我。</span>
         </h2>
 
-        <!-- To add a paper, copy one <li class="row"> block. The <p class="note"> is optional. -->
-        <h3>
-          <span class="t" lang="en">World models at test time</span>
-          <span class="t" lang="ko">테스트 시점의 월드 모델</span>
-          <span class="t" lang="zh-Hans">测试时的世界模型</span>
-        </h3>
-        <ol class="papers">
-          <li class="row">
-            <article class="paper" lang="en">
-              <h4>World Model Implanting for <span class="nb">Test-time</span> Adaptation of Embodied Agents</h4>
-              <p class="authors">Minjong Yoo, <mark class="me">Jinwoo Jang</mark>, Sihyung Yoon, Honguk Woo</p>
-              <p class="where">
-                <span class="venue">ICML 2025</span>
-                <a href="https://proceedings.mlr.press/v267/yoo25a.html" aria-label="Paper: World Model Implanting for Test-time Adaptation of Embodied Agents">Paper</a>
-                <a href="https://arxiv.org/abs/2509.03956" aria-label="arXiv: World Model Implanting for Test-time Adaptation of Embodied Agents">arXiv</a>
-                <a href="https://github.com/mjyoo2/WorMI" aria-label="Code: World Model Implanting for Test-time Adaptation of Embodied Agents">Code</a>
-                <a href="https://openreview.net/forum?id=tpbtodnI1p" aria-label="OpenReview: World Model Implanting for Test-time Adaptation of Embodied Agents">OpenReview</a>
-                <a href="https://youtu.be/4s5efZkm3EI" aria-label="Video: World Model Implanting for Test-time Adaptation of Embodied Agents">Video</a>
-              </p>
-            </article>
-            <p class="note">
-              <span class="t" lang="en">WorMI. Where this line starts: specialist world models are plugged into an LLM policy at test time and composed, with no retraining.</span>
-              <span class="t" lang="ko">WorMI. 이 연구의 출발점입니다. 테스트 시점에 전문 월드 모델들을 LLM 정책에 끼워 넣고 조합합니다. 재학습은 하지 않습니다.</span>
-              <span class="t" lang="zh-Hans">WorMI。这条研究线的起点：在测试时把专用世界模型接入 LLM 策略并加以组合，不需要重新训练。</span>
-            </p>
-          </li>
+        <p class="contact-row reveal" style="--d: 90ms">
+          <a class="btn btn-solid" href="mailto:jinustar19@gmail.com">jinustar19@gmail.com</a>
+          <button type="button" class="btn" id="copy-email" data-email="jinustar19@gmail.com">
+            <span class="copy-idle">
+              <span class="t" lang="en">Copy address</span>
+              <span class="t" lang="ko">주소 복사</span>
+              <span class="t" lang="zh-Hans">复制邮箱</span>
+            </span>
+            <span class="copy-done" aria-live="polite">
+              <span class="t" lang="en">Copied</span>
+              <span class="t" lang="ko">복사했습니다</span>
+              <span class="t" lang="zh-Hans">已复制</span>
+            </span>
+          </button>
+        </p>
 
-          <li class="row">
-            <article class="paper" lang="en">
-              <h4><span class="nb">Test-Time</span> Mixture of World Models for Embodied Agents in Dynamic Environments</h4>
-              <p class="authors"><mark class="me">Jinwoo Jang</mark>, Minjong Yoo, Sihyung Yoon, Honguk Woo</p>
-              <p class="where">
-                <span class="venue">ICLR 2026</span>
-                <a href="https://arxiv.org/abs/2601.22647" aria-label="arXiv: Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments">arXiv</a>
-                <a href="https://github.com/doldam0/tmow" aria-label="Code: Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments">Code</a>
-                <a href="https://openreview.net/forum?id=LQD1MrnbxH" aria-label="OpenReview: Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments">OpenReview</a>
-              </p>
-            </article>
-            <p class="note">
-              <span class="t" lang="en">TMoW. The routing over world models is no longer fixed. It is trained at test time, so the mixture follows the environment.</span>
-              <span class="t" lang="ko">TMoW. 월드 모델을 고르는 라우팅을 고정해 두지 않습니다. 테스트 시점에 라우팅을 학습시켜 혼합이 환경을 따라가게 합니다.</span>
-              <span class="t" lang="zh-Hans">TMoW。世界模型的路由不再固定，而是在测试时训练，让混合方式跟随环境变化。</span>
-            </p>
-          </li>
-
-          <li class="row">
-            <article class="paper" lang="en">
-              <h4>Multi-scale Mixture of World Models for Embodied Agents in Evolving Environments</h4>
-              <p class="authors"><mark class="me">Jinwoo Jang</mark>, Daniel J. Rho, Sihyung Yoon, Hyunsuk Cho, Honguk Woo</p>
-              <p class="where">
-                <span class="venue">ECCV 2026</span>
-                <a href="https://doi.org/10.1007/978-3-032-37029-7_31" aria-label="Paper: Multi-scale Mixture of World Models for Embodied Agents in Evolving Environments">Paper</a>
-                <a href="https://arxiv.org/abs/2607.00457" aria-label="arXiv: Multi-scale Mixture of World Models for Embodied Agents in Evolving Environments">arXiv</a>
-              </p>
-            </article>
-            <p class="note">
-              <span class="t" lang="en">MuSix. Environments keep evolving, so the agent selects and updates its world models at several scales.</span>
-              <span class="t" lang="ko">MuSix. 환경은 계속 변합니다. 그래서 에이전트가 여러 스케일에서 월드 모델을 고르고 갱신합니다.</span>
-              <span class="t" lang="zh-Hans">MuSix。环境会持续演变，所以智能体在多个尺度上选择并更新世界模型。</span>
-            </p>
-          </li>
-        </ol>
-
-        <h3>
-          <span class="t" lang="en">With colleagues</span>
-          <span class="t" lang="ko">공동 연구</span>
-          <span class="t" lang="zh-Hans">合作研究</span>
-        </h3>
-        <ol class="papers">
-          <li class="row">
-            <article class="paper" lang="en">
-              <h4>RCA-M: Memory-Driven Self-Play for Root Cause Analysis</h4>
-              <p class="authors">Gyeongho Min, Junyong Lee, Gyuri Lee, <mark class="me">Jinwoo Jang</mark>, Honguk Woo</p>
-              <p class="where">
-                <span class="venue">AAAI 2027</span>
-                <span class="status">
-                  <span class="t" lang="en">to appear</span>
-                  <span class="t" lang="ko">게재 예정</span>
-                  <span class="t" lang="zh-Hans">即将发表</span>
-                </span>
-              </p>
-            </article>
-          </li>
-
-          <li class="row">
-            <article class="paper" lang="en">
-              <h4>HeMeR: Heterogeneous Memory Reconciliation for Embodied Agents via Structured KV Reuse</h4>
-              <p class="authors">Saehun Chun, Wonje Choi, <mark class="me">Jinwoo Jang</mark>, TaeYoon Kwack, Honguk Woo</p>
-              <p class="where">
-                <span class="venue">NeurIPS 2026</span>
-                <span class="status">
-                  <span class="t" lang="en"><mark>oral</mark></span>
-                  <span class="t" lang="ko"><mark>구두 발표</mark></span>
-                  <span class="t" lang="zh-Hans"><mark>口头报告</mark></span>
-                </span>
-                <a href="https://arxiv.org/abs/2611.16487" aria-label="arXiv: HeMeR">arXiv</a>
-                <a href="https://openreview.net/forum?id=xMqv6BYsZv" aria-label="OpenReview: HeMeR">OpenReview</a>
-              </p>
-            </article>
-          </li>
-
-          <li class="row">
-            <article class="paper" lang="en">
-              <h4>Visual Compliance via Executable Safety Rule Entailment</h4>
-              <p class="authors">Jisoo Kim, TaeYoon Kwack, <mark class="me">Jinwoo Jang</mark>, Honguk Woo</p>
-              <p class="where">
-                <span class="venue">EMNLP 2026</span>
-                <a href="https://aclanthology.org/2026.emnlp-main.1061/" aria-label="Paper: Visual Compliance via Executable Safety Rule Entailment">Paper</a>
-                <a href="https://arxiv.org/abs/2609.18328" aria-label="arXiv: Visual Compliance via Executable Safety Rule Entailment">arXiv</a>
-              </p>
-            </article>
-          </li>
-
-          <li class="row">
-            <article class="paper" lang="en">
-              <h4>Code-as-Auditor: Executable Compliance Reasoning via Regulation-to-Code</h4>
-              <p class="authors">Jisoo Kim, TaeYoon Kwack, <mark class="me">Jinwoo Jang</mark>, Woo Kyung Kim, Honguk Woo</p>
-              <p class="where">
-                <span class="venue">CIKM 2026</span>
-                <a href="https://arxiv.org/abs/2609.19199" aria-label="arXiv: Code-as-Auditor">arXiv</a>
-              </p>
-            </article>
-          </li>
-
-          <li class="row">
-            <article class="paper" lang="en">
-              <h4>Exploratory Retrieval-Augmented Planning for Continual Embodied Instruction Following</h4>
-              <p class="authors">Minjong Yoo, <mark class="me">Jinwoo Jang</mark>, Wei-Jin Park, Honguk Woo</p>
-              <p class="where">
-                <span class="venue">NeurIPS 2024</span>
-                <a href="https://arxiv.org/abs/2509.08222" aria-label="arXiv: Exploratory Retrieval-Augmented Planning for Continual Embodied Instruction Following">arXiv</a>
-                <a href="https://openreview.net/forum?id=LpXV29Ggl3" aria-label="OpenReview: Exploratory Retrieval-Augmented Planning for Continual Embodied Instruction Following">OpenReview</a>
-                <a href="https://youtu.be/L1o4YyWr3wM" aria-label="Video: Exploratory Retrieval-Augmented Planning for Continual Embodied Instruction Following">Video</a>
-              </p>
-            </article>
-          </li>
-        </ol>
-      </section>
-
-      <section class="block" aria-labelledby="projects">
-        <h2 id="projects">
-          <span class="t" lang="en">Side projects</span>
-          <span class="t" lang="ko">사이드 프로젝트</span>
-          <span class="t" lang="zh-Hans">业余项目</span>
-        </h2>
-
-        <ul class="repos">
-          <li>
-            <a href="https://github.com/doldam0/goformer">goformer</a>
-            <p>
-              <span class="t" lang="en">Transformers for Go.</span>
-              <span class="t" lang="ko">Go 언어용 Transformers.</span>
-              <span class="t" lang="zh-Hans">面向 Go 语言的 Transformers。</span>
-            </p>
-          </li>
-          <li>
-            <a href="https://github.com/doldam0/edi-marp">edi-marp</a>
-            <p>
-              <span class="t" lang="en">A native macOS editor for Marp slide decks. Markdown on the left, slides on the right.</span>
-              <span class="t" lang="ko">Marp 슬라이드용 macOS 네이티브 에디터. 왼쪽에 마크다운, 오른쪽에 슬라이드가 보입니다.</span>
-              <span class="t" lang="zh-Hans">Marp 幻灯片的 macOS 原生编辑器，左侧写 Markdown，右侧看幻灯片。</span>
-            </p>
-          </li>
+        <ul class="social reveal" style="--d: 160ms">
+          <li><a href="https://scholar.google.com/citations?user=3rewAQIAAAAJ">Google Scholar</a></li>
+          <li><a href="https://github.com/doldam0">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/doldam0/">LinkedIn</a></li>
         </ul>
-      </section>
-    </main>
+      </div>
+    </section>
+  </main>
 
-    <footer class="footer">
-      <p>
-        <span class="t" lang="en">Last updated December 2026.</span>
-        <span class="t" lang="ko">2026년 12월에 마지막으로 수정했습니다.</span>
-        <span class="t" lang="zh-Hans">最后更新于 2026 年 12 月。</span>
-      </p>
-    </footer>
-  </div>
+  <footer class="footer wrap">
+    <p>
+      <span class="t" lang="en">Last updated December 2026.</span>
+      <span class="t" lang="ko">2026년 12월 업데이트.</span>
+      <span class="t" lang="zh-Hans">2026 年 12 月更新。</span>
+    </p>
+  </footer>
 </body>
 </html>
