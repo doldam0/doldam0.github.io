@@ -94,7 +94,8 @@
   //     deepest layer (scenes differ).
   //  3. The routing weights of every layer: softmax over the top 3 cosine
   //     similarities.
-  // "Refine" applies the paper's update rule (Eq. 6) at every layer.
+  // "Next step" brings a new observation and applies the paper's update rule
+  // (Eq. 6) at every layer.
   function tmow(root) {
     var SVG = 'http://www.w3.org/2000/svg';
     var R = 88;
@@ -123,6 +124,7 @@
       out[el.dataset.out] = el;
     });
 
+    var base = 20;
     var angle = 20;
     var focus = 0;
     var steps = 0;
@@ -289,7 +291,8 @@
       for (var i = 0; i < scenes.length; i++) {
         scenes[i].setAttribute('aria-pressed', String(scenes[i] === button));
       }
-      angle = Number(button.dataset.angle);
+      base = Number(button.dataset.angle);
+      angle = base;
       button.dataset.nodes.split(' ').forEach(function (key, n) {
         nodes[n].innerHTML = labels.querySelector('[data-k="' + key + '"]').innerHTML;
       });
@@ -299,6 +302,7 @@
 
     function reset() {
       steps = 0;
+      angle = base;
       protos = [];
       for (var l = 0; l < LAYERS; l++) {
         protos.push(HOME.map(function (deg, k) { return { v: embed(deg, l), k: k }; }));
@@ -308,9 +312,14 @@
       update();
     }
 
-    // Eq. 6: each prototype moves toward a blend of the prototypes similar to
-    // it, by a step proportional to its similarity to the current environment.
-    function refine() {
+    // One step of the test: a new observation arrives, so the environment
+    // moves a little within the same scene, and the prototypes are refined on
+    // it. Eq. 6: each prototype moves toward a blend of the prototypes similar
+    // to it, by a step proportional to its similarity to the current
+    // environment.
+    function nextStep() {
+      var offset = angle - base + (Math.random() - 0.5) * 36;
+      angle = base + Math.max(-28, Math.min(28, offset));
       protos.forEach(function (layerProtos, l) {
         var env = embed(angle, l);
         var old = layerProtos.map(function (p) { return p.v; });
@@ -344,7 +353,7 @@
       scenes[i].addEventListener('click', function () { setScene(this); });
     }
     layerInput.addEventListener('input', update);
-    root.querySelector('[data-act="refine"]').addEventListener('click', refine);
+    root.querySelector('[data-act="step"]').addEventListener('click', nextStep);
     root.querySelector('[data-act="augment"]').addEventListener('click', augment);
     root.querySelector('[data-act="reset"]').addEventListener('click', reset);
 

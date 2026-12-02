@@ -105,10 +105,10 @@
 
       <div class="controls controls-minor">
         <span class="controls-label"><span class="t" lang="en">During the test</span><span class="t" lang="ko">테스트 중</span><span class="t" lang="zh-Hans">测试过程中</span></span>
-        <button type="button" class="btn" data-act="refine"><span class="t" lang="en">Refine prototypes (one step)</span><span class="t" lang="ko">프로토타입 다듬기 (한 스텝)</span><span class="t" lang="zh-Hans">微调原型（一步）</span></button>
+        <button type="button" class="btn" data-act="step"><span class="t" lang="en">Next step</span><span class="t" lang="ko">다음 스텝</span><span class="t" lang="zh-Hans">下一步</span></button>
         <button type="button" class="btn" data-act="augment"><span class="t" lang="en">Add a world model from a few demos</span><span class="t" lang="ko">few-shot으로 월드 모델 추가</span><span class="t" lang="zh-Hans">用少量示例新增世界模型</span></button>
         <button type="button" class="btn" data-act="reset"><span class="t" lang="en">Reset</span><span class="t" lang="ko">처음으로</span><span class="t" lang="zh-Hans">重置</span></button>
-        <p class="counter"><span class="t" lang="en">Refinement steps</span><span class="t" lang="ko">다듬은 횟수</span><span class="t" lang="zh-Hans">微调次数</span>: <b data-out="steps">0</b></p>
+        <p class="counter"><span class="t" lang="en">Steps</span><span class="t" lang="ko">스텝</span><span class="t" lang="zh-Hans">步数</span>: <b data-out="steps">0</b></p>
       </div>
 
       <template id="tmow-names">
@@ -152,9 +152,9 @@
         </li>
         <li>
           <h3><span class="t" lang="en">Refining and adding during the test</span><span class="t" lang="ko">테스트 중 다듬기와 모델 추가</span><span class="t" lang="zh-Hans">测试中的微调与新增</span></h3>
-          <p class="t" lang="en">While the agent interacts with the environment, the prototypes shift a little at a time so the routing fits the new environment. If that is not enough, a new world model is made from a few demonstrations, starting from the existing models mixed in the current proportions.</p>
-<p class="t" lang="ko">환경과 상호작용하는 동안 프로토타입을 조금씩 옮겨 라우팅을 새 환경에 맞춥니다. 그래도 부족하면 few-shot 데모로 새 월드 모델을 만듭니다. 새 모델은 지금 비율대로 기존 모델을 섞은 것에서 출발합니다.</p>
-<p class="t" lang="zh-Hans">智能体和环境交互时，原型会一点点移动，让路由适应新环境。如果还不够，就用少量示例做一个新的世界模型，它从“按当前配比混合现有模型”的结果出发。</p>
+          <p class="t" lang="en">At every step a new observation arrives and the prototypes shift a little, so the routing comes to fit the new environment. If that is not enough, a new world model is made from a few demonstrations, starting from the existing models mixed in the current proportions.</p>
+<p class="t" lang="ko">스텝마다 새 관측이 들어오고, 그에 맞춰 프로토타입을 조금씩 옮겨 라우팅을 새 환경에 맞춥니다. 그래도 부족하면 few-shot 데모로 새 월드 모델을 만듭니다. 새 모델은 지금 비율대로 기존 모델을 섞은 것에서 출발합니다.</p>
+<p class="t" lang="zh-Hans">每一步都有新的观测进来，原型随之一点点移动，让路由适应新环境。如果还不够，就用少量示例做一个新的世界模型，它从“按当前配比混合现有模型”的结果出发。</p>
         </li>
       </ol>
     </section>
