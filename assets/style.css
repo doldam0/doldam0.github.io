@@ -1,0 +1,504 @@
+/* Layout: a printed page someone has gone over with a pen. One reading column
+   in serif, and a right margin where the notes sit in ballpoint blue. The only
+   other colour is a yellow highlighter. */
+
+:root {
+  --paper: #fbf9f7;
+  --ink: #201c1a;
+  --soft: #675f59;
+  --rule: #ddd6cf;
+  --pen: #1f3fbf;
+  --highlight: #ffe45c;
+  --highlight-ink: #201c1a;
+
+  --font-text: "Source Serif 4", "Noto Serif KR", "Noto Serif SC", Georgia,
+    "Apple SD Gothic Neo", "Songti SC", serif;
+  --font-text-zh: "Source Serif 4", "Noto Serif SC", Georgia, "Songti SC", serif;
+  --font-note: "IBM Plex Sans", "IBM Plex Sans KR", "Noto Sans SC", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "PingFang SC", sans-serif;
+  --font-note-zh: "IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", sans-serif;
+  --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+    "Malgun Gothic", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* type scale, ratio about 1.25 */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.625rem;
+  --step-3: clamp(1.875rem, 1.2rem + 2.9vw, 3.125rem);
+
+  /* spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  --margin-col: 15rem;
+  --col-gap: 3.5rem;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171514;
+    --ink: #ece7e1;
+    --soft: #a69d95;
+    --rule: #37322e;
+    --pen: #9db2ff;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--rule) var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  caret-color: var(--pen);
+}
+
+:lang(zh-Hans) {
+  font-family: var(--font-text-zh);
+}
+
+/* Korean breaks lines between words, not inside them. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Selecting text highlights it, like the marker on the page. */
+::selection {
+  background: var(--highlight);
+  color: var(--highlight-ink);
+}
+
+/* Language switching: every translated node carries .t and a lang attribute. */
+html[data-lang="en"] .t:not([lang="en"]),
+html[data-lang="ko"] .t:not([lang="ko"]),
+html[data-lang="zh"] .t:not([lang="zh-Hans"]) {
+  display: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--pen);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+mark {
+  padding: 0.05em 0.2em;
+  margin-inline: -0.2em;
+  border-radius: 0.2em 0.35em 0.25em 0.4em;
+  background: var(--highlight);
+  color: var(--highlight-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.nb {
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-note);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* ---- the sheet ---- */
+
+.sheet {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-block: var(--space-4) var(--space-6);
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+
+/* Text on the left, margin on the right. Everything that has a note uses it. */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--margin-col);
+  gap: var(--space-2) var(--col-gap);
+  align-items: start;
+}
+
+/* ---- head ---- */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.name {
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.name-alt {
+  margin-left: var(--space-1);
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.role {
+  color: var(--soft);
+}
+
+.langs {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.langs button {
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  /* System fonts: three words do not justify fetching a CJK webfont. */
+  font-family: var(--font-system);
+  font-size: var(--step--1);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.langs button:hover {
+  color: var(--ink);
+}
+
+.langs button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 0.4em;
+  text-underline-offset: -0.1em;
+  text-decoration-skip-ink: none;
+}
+
+.thesis {
+  max-width: 21em;
+  margin-block: var(--space-5) var(--space-6);
+  font-size: var(--step-3);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.thesis :lang(ko),
+.thesis :lang(zh-Hans) {
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+/* ---- sections ---- */
+
+.block + .block {
+  margin-top: var(--space-6);
+}
+
+h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.2;
+  scroll-margin-top: var(--space-4);
+}
+
+h3 {
+  /* Sits in the text column, clear of the margin. */
+  margin: var(--space-5) calc(var(--margin-col) + var(--col-gap)) 0 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--ink);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h2 + h3 {
+  margin-top: var(--space-3);
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+  max-width: 38rem;
+}
+
+/* ---- margin notes ---- */
+
+.note {
+  color: var(--pen);
+  font-family: var(--font-note);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.note:lang(zh-Hans),
+.note :lang(zh-Hans) {
+  font-family: var(--font-note-zh);
+}
+
+.papers .note {
+  padding-top: calc(var(--space-3) + 0.2rem);
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.portrait {
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.links a {
+  overflow-wrap: anywhere;
+}
+
+/* ---- papers ---- */
+
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.paper h4 {
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.authors {
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+.where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  font-family: var(--font-note);
+  font-size: var(--step--1);
+}
+
+.venue {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  color: var(--soft);
+}
+
+/* ---- side projects ---- */
+
+.repos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--col-gap);
+  max-width: 44rem;
+}
+
+.repos a {
+  font-weight: 600;
+}
+
+.repos p {
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---- footer ---- */
+
+.footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+  font-family: var(--font-note);
+  font-size: var(--step--1);
+}
+
+/* ---- 404 ---- */
+
+.lost {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
+
+.lost .name {
+  font-size: var(--step-3);
+  line-height: 1.16;
+}
+
+.lost .code {
+  color: var(--soft);
+  font-family: var(--font-note);
+}
+
+/* ---- narrow screens: the margin folds under the text ---- */
+
+@media (max-width: 54rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h3 {
+    margin-right: 0;
+  }
+
+  .thesis {
+    margin-block: var(--space-4) var(--space-5);
+  }
+
+  .contact {
+    order: -1;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-4);
+  }
+
+  .portrait {
+    width: 6.5rem;
+    flex: none;
+  }
+
+  .papers .note {
+    padding-top: var(--space-2);
+  }
+
+  .paper {
+    padding-bottom: var(--space-2);
+    border-bottom: 0;
+  }
+
+  .papers .row {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .repos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse) {
+  .langs {
+    gap: var(--space-4);
+  }
+
+  .langs button {
+    min-height: 2.75rem;
+  }
+
+  .links {
+    gap: var(--space-2);
+  }
+
+  .where {
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-1);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --soft: var(--ink);
+    --rule: var(--ink);
+  }
+}
+
+@media print {
+  .skip,
+  .langs {
+    display: none;
+  }
+
+  .row {
+    break-inside: avoid;
+  }
+}
